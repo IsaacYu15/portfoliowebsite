@@ -12,11 +12,7 @@ const Project = () => {
 
         <div className="project_container">
           {data.map((item, index) => (
-            <Card
-              key={index}
-              props={item}
-              wide={item.source.length > 1}
-            ></Card>
+            <Card key={index} props={item}></Card>
           ))}
         </div>
       </section>

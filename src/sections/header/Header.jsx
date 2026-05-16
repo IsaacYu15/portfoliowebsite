@@ -1,43 +1,24 @@
 import "./header.css";
 import { useIsLaptop } from "../constants";
 import headshot from "../../assets/headshot4.png";
-import { HiArrowDown } from "react-icons/hi2";
 import Contact from "../contact/Contact";
-import { useEffect, useState } from "react";
 
 const Header = () => {
-  const [scrollY, setScrollY] = useState(0);
-
   const isLaptop = useIsLaptop();
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrollY(window.scrollY);
-    };
-
-    window.addEventListener("scroll", handleScroll);
-
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, []);
-
   return (
-    <header
-      id="header"
-      style={{ opacity: 1 - scrollY / (window.innerHeight / 2) }}
-    >
+    <header id="header">
       <div className="headerContent">
-        <div className="motivation" style ={{width: isLaptop ? "fit-content": "100%"}}>
+        <div
+          className="motivation"
+          style={{ width: isLaptop ? "fit-content" : "100%" }}
+        >
           <h1 className="headerText">ISAAC YU</h1>
           <p>
-            I like to solve complex problems <br></br> and build tools that
-            enable people to create!
+            Studying Systems Design Engineering at the University of Waterloo.{" "}
+            <br></br> A software engineer that likes to build in the realms of
+            research, <br></br> games, tech-art and full stack applications.
           </p>
-          <a href={`#projects`} className="projects">
-            <span>View Projects</span>
-            <HiArrowDown />
-          </a>
           <Contact />
         </div>
         {isLaptop && <img className="headshot" src={headshot} alt="logo" />}

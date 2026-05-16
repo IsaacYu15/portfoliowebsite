@@ -30,7 +30,7 @@
 }
 
 .bubble_container:hover {
-  border-left: solid var(--color-green1) 2px;
+  border-left: solid var(--color-green2) 2px;
 }
 
 .bubble_container:hover .contentImage {
@@ -64,11 +64,11 @@
 
 .details h3 {
   font-weight: 600;
-  color: var(--color-gray);
+  color: var(--color-black);
 }
 
 .details p {
-  color: var(--color-green2);
+  color: var(--color-green4);
 }
 
 @media screen and (max-width: 960px) {
@@ -85,4 +85,3 @@
     width: 100%;
   }
 }
-
