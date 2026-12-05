@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "RedHatDisplay";
+  src: url("./fonts/RedHatDisplay/RedHatDisplay-VariableFont_wght.ttf")
+    format("truetype");
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Unbounded";
+  src: url("./fonts/Unbounded/Unbounded-VariableFont_wght.ttf") format("truetype");
+  font-weight: 200 900;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "RedHatDisplay", sans-serif;
+  --font-display: "Unbounded", sans-serif;
+  --color-mist: #cad2c5;
+  --color-sage: #84a98c;
+  --color-moss: #52796f;
+  --color-pine: #2f3e46;
+  --color-ink: #232222;
+  --color-paper: #faf9f6;
+}
+
+@layer base {
+  html {
+    @apply bg-paper text-ink;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply mx-auto w-full max-w-[1440px] font-sans leading-normal;
+  }
+
+  p {
+    @apply text-[0.9rem] min-[961px]:text-[1.2rem];
+  }
+
+  a:focus-visible {
+    @apply outline-2 outline-offset-4 outline-moss;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      transition: none !important;
+    }
+  }
+}

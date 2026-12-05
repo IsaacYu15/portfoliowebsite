@@ -1,16 +1,17 @@
 import Header from "./sections/header/Header";
-// import Navbar from "./sections/navbar/Navbar";
 import Project from "./sections/project/Project";
 import Experiences from "./sections/experiences/Experiences";
 import Contact from "./sections/contact/Contact";
 
 const App = () => {
   return (
-    <main>
+    <main className="mx-auto w-[95%] pb-8 min-[481px]:w-[84%]">
       <Header />
       <Experiences />
       <Project />
-      <Contact />
+      <footer id="contact" aria-label="Contact">
+        <Contact />
+      </footer>
     </main>
   );
 };

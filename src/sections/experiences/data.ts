@@ -4,8 +4,9 @@ import SunnyBrook from "../../assets/company/SunnyBrook.png";
 import TTC from "../../assets/company/TTC.png";
 import BitGo from "../../assets/company/BitGo.jpg";
 import Waterloo from "../../assets/company/UWaterloo.jpeg";
+import type { Experience } from "../../types";
 
-const data = [
+const data: readonly Experience[] = [
   {
     date: "2022, 2023",
     company: "Sunnybrook Focused Ultrasound Lab",

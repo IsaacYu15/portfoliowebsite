@@ -9,8 +9,9 @@ import VrSurgery from "../../assets/projects/games/vrsurgery.png";
 import Splat from "../../assets/projects/games/splat.png";
 import Gestures from "../../assets/projects/games/gestureControlled.jpg";
 import RoboticsAnimator from "../../assets/projects/fullstack/animator.png";
+import type { Project } from "../../types";
 
-const data = [
+const data: readonly Project[] = [
   {
     source: [RoboticsAnimator],
     title: "Robotics Animator",
