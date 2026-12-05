@@ -8,7 +8,7 @@ function Experiences() {
     <section
       id="experiences"
       aria-labelledby="experiences-heading"
-      className="relative flex flex-col gap-8"
+      className="relative flex flex-col gap-8 pt-16"
     >
       <h2
         id="experiences-heading"

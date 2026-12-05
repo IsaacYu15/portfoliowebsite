@@ -1,0 +1,78 @@
+.nav-bubble {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 14px;
+  border-radius: 999px;
+  color: white;
+  font-size: 14px;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.nav-bubble::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: rgb(255 255 255 / 14%);
+  opacity: 0;
+  content: "";
+}
+
+.nav-bubble:hover,
+.nav-bubble:focus-visible {
+  color: white;
+}
+
+.nav-bubble:hover::before,
+.nav-bubble:focus-visible::before {
+  opacity: 1;
+}
+
+.nav-bubble:focus-visible {
+  outline: 2px solid #a9c0ff;
+  outline-offset: 2px;
+}
+
+.nav-bubble--icon {
+  width: 40px;
+  padding: 0;
+}
+
+.nav-bubble--icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nav-bubble {
+    transition: color 160ms ease;
+  }
+
+  .nav-bubble::before {
+    transition: opacity 160ms ease;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-bubble {
+    min-height: 34px;
+    padding: 9px 8px;
+    font-size: 12px;
+  }
+
+  .nav-bubble--icon {
+    width: 30px;
+    padding: 0;
+  }
+
+  .nav-bubble--icon svg {
+    width: 18px;
+    height: 18px;
+  }
+}

@@ -1,23 +1,4 @@
-import {
-  AiOutlineYoutube,
-  AiOutlineLinkedin,
-  AiOutlineGithub,
-  AiOutlineMail,
-} from "react-icons/ai";
-const links = [
-  { label: "Email Isaac", href: "mailto:isaachhyu@gmail.com", icon: AiOutlineMail },
-  {
-    label: "LinkedIn",
-    href: "https://www.linkedin.com/in/isaac-yu-11010522a/",
-    icon: AiOutlineLinkedin,
-  },
-  {
-    label: "YouTube",
-    href: "https://www.youtube.com/channel/UCrXvYNZslV1yCXd2Rz7Z9gw",
-    icon: AiOutlineYoutube,
-  },
-  { label: "GitHub", href: "https://github.com/IsaacYu15", icon: AiOutlineGithub },
-];
+import { socialLinks } from "./links";
 
 const Contact = () => {
   return (
@@ -25,7 +6,7 @@ const Contact = () => {
       aria-label="Social links"
       className="mt-12 flex w-full justify-end gap-8 border-t-2 border-pine"
     >
-      {links.map(({ label, href, icon: Icon }) => (
+      {socialLinks.map(({ label, href, icon: Icon }) => (
         <a
           key={label}
           href={href}

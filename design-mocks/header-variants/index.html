@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Isaac Yu — Header explorations</title>
+<style>
+@font-face{font-family:RedHat;src:url('../../src/static/RedHatDisplay-Regular.ttf')}
+*{box-sizing:border-box}body{margin:0;background:#f3f5f4;color:#292c2a;font:16px/1.5 RedHat,Arial,sans-serif}
+main{max-width:1560px;padding:28px 32px;margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+h1{font-size:19px;font-weight:400;margin:0}nav{display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;border:1px solid #cbd3ce;background:transparent;border-radius:999px;padding:9px 16px;color:inherit;cursor:pointer}
+button[aria-pressed=true]{background:#2454eb;border-color:#2454eb;color:white}
+button:focus-visible,a:focus-visible{outline:2px solid #2454eb;outline-offset:4px}
+p{max-width:80ch;margin:20px 0;color:#69716d}img{width:100%;display:block;background:white}
+footer{display:flex;gap:24px;flex-wrap:wrap;margin-top:18px}a{color:#2454eb}
+@media(max-width:640px){main{padding:20px 12px}button{padding:7px 11px;font-size:14px}}
+</style>
+</head>
+<body><main>
+<header><h1>Isaac Yu / Header explorations</h1><nav aria-label="Design variants">
+<button type="button" data-file="quiet-signature" aria-pressed="true">Quiet signature</button>
+<button type="button" data-file="open-sentence" aria-pressed="false">Open sentence</button>
+<button type="button" data-file="in-the-margins" aria-pressed="false">In the margins</button>
+</nav></header>
+<p id="note">A personal introduction with project windows alongside it. Closest to your current direction, with a more individual composition.</p>
+<img id="preview" src="quiet-signature.svg" alt="Quiet signature header concept">
+<footer><a id="original" href="quiet-signature.svg">Open SVG at full size</a><a href="comparison.png">Compare all three</a></footer>
+<p>Static desktop explorations, not changes to the current site. Each direction keeps the square, borderless name-hover photo in implementation. No smiley, contact pill, or extra bio.</p>
+</main>
+<script>
+const notes={
+ 'quiet-signature':'A personal introduction with project windows alongside it. Closest to your current direction, with a more individual composition.',
+ 'open-sentence':'A wide, offset sentence that leads directly into the work. The most confident and project-forward direction.',
+ 'in-the-margins':'A personal margin note alongside a clear statement and project index. The most compact, structured direction.'
+};
+document.querySelectorAll('button[data-file]').forEach(button=>button.addEventListener('click',()=>{
+ document.querySelectorAll('button[data-file]').forEach(other=>other.setAttribute('aria-pressed',String(other===button)));
+ const file=button.dataset.file;
+ document.querySelector('#preview').src=file+'.svg';
+ document.querySelector('#preview').alt=button.textContent+' header concept';
+ document.querySelector('#original').href=file+'.svg';
+ document.querySelector('#note').textContent=notes[file];
+}));
+</script></body></html>

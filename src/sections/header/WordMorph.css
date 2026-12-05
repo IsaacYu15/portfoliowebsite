@@ -1,0 +1,99 @@
+.word-morph {
+  display: inline-block;
+}
+
+.word-morph__trigger {
+  position: relative;
+  isolation: isolate;
+  display: inline-block;
+  padding: 0 0.055em 0.025em;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-accent-blue);
+  font: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.word-morph__trigger::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--color-highlight-blue);
+  opacity: 1;
+  transition: opacity 200ms ease;
+  content: "";
+}
+
+.word-morph__trigger:focus-visible {
+  outline: 2px solid var(--color-accent-blue);
+  outline-offset: 5px;
+}
+
+.word-morph__letter {
+  display: inline-block;
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition: opacity 160ms ease, transform 200ms ease;
+  transition-delay: var(--morph-delay);
+}
+
+.word-morph__letters,
+.word-morph__symbols {
+  pointer-events: none;
+}
+
+.word-morph__symbols {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.word-morph__symbol {
+  opacity: 0;
+  transform: translateY(3px) scale(0.5);
+  transform-origin: 0 0;
+  transition: opacity 180ms ease, transform 220ms ease;
+  transition-delay: var(--morph-delay);
+}
+
+.word-morph__edge {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  transition: stroke-dashoffset 240ms ease, opacity 180ms ease;
+  transition-delay: var(--morph-delay);
+}
+
+.word-morph__trigger[data-active="true"]::before {
+  opacity: 0;
+}
+
+.word-morph__trigger[data-active="true"] .word-morph__letter {
+  opacity: 0;
+  transform: translateY(-0.04em) scale(0.88);
+}
+
+.word-morph__trigger[data-active="true"] .word-morph__symbol {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.word-morph__trigger[data-active="true"] .word-morph__edge {
+  stroke-dashoffset: 0;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .word-morph__trigger::before,
+  .word-morph__letter,
+  .word-morph__symbol,
+  .word-morph__edge {
+    transition: none;
+  }
+}

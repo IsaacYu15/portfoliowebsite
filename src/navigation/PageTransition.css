@@ -1,0 +1,7 @@
+.page-view {
+  width: 100%;
+}
+
+.page-view[data-navigating="true"] {
+  pointer-events: none;
+}
