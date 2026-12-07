@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import Markdown from "react-markdown";
+import ProjectArticle from "../components/ProjectArticle";
 import { AiOutlineGithub, AiOutlinePlayCircle, AiOutlineFileText, AiOutlineLink } from "react-icons/ai";
 import type { ProjectResource } from "../types";
 import projects from "../sections/project/data";
@@ -42,7 +42,7 @@ const ProjectPage = ({ slug }: { slug: string }) => {
   const video = /youtu(?:be\.com|\.be)/.test(project?.link || "");
   const links: ProjectResource[] = project ? [
     {
-      label: github ? "GitHub repository" : video ? "Watch video" : "Project link",
+      label: github ? "GitHub" : video ? "Watch video" : "Project link",
       href: project.link,
       icon: github ? "github" : video ? "video" : "link",
     },
@@ -111,36 +111,7 @@ const ProjectPage = ({ slug }: { slug: string }) => {
       <div className="project-detail__body">
         <article className="project-article" aria-label={`${project.title} write-up`}>
           {article ? (
-            <Markdown
-              skipHtml
-              components={{
-                a: ({ href, children, title }) => (
-                  <a
-                    href={href}
-                    title={title}
-                    target={/^https?:\/\//i.test(href || "") ? "_blank" : undefined}
-                    rel={/^https?:\/\//i.test(href || "") ? "noopener noreferrer" : undefined}
-                  >
-                    {children}
-                  </a>
-                ),
-                img: ({ src, alt, title }) => (
-                  <img
-                    src={src && !/^(?:[a-z]+:|\/\/)/i.test(src)
-                      ? `${import.meta.env.BASE_URL}${src.replace(/^\.?\//, "")}`
-                      : src}
-                    alt={alt || ""}
-                    title={title}
-                    loading="lazy"
-                    decoding="async"
-                    onLoad={(event) => { event.currentTarget.dataset.loaded = "true"; }}
-                    onError={(event) => { event.currentTarget.dataset.loaded = "true"; }}
-                  />
-                ),
-              }}
-            >
-              {article}
-            </Markdown>
+            <ProjectArticle source={article} />
           ) : (
             <div className="project-article__empty">
               <h2>Write-up coming soon</h2>

@@ -29,13 +29,14 @@ const data: readonly Project[] = [
     title: "Raytracing",
     slug: "raytracing",
     contributors: ["Isaac Yu"],
+    duration: "May - Aug 2024",
     desc: "rendering 3D models",
     link: "https://github.com/IsaacYu15/RaytracingFromScratch",
     disciplines: ["Computer graphics", "Rendering"],
     tools: ["C++", "CMake", "Blender"],
     links: [
       {
-        label: "Learning notes",
+        label: "Notes",
         href: "https://hungry-tray-2e2.notion.site/RAYTRACING-FROM-SCRATCH-4053ea725f994ca787ef0a7a890eeb55?pvs=74",
         icon: "notes",
       },
