@@ -17,16 +17,18 @@ const articles = import.meta.glob<string>("../content/projects/*.md", {
   eager: true,
 });
 
-const Metadata = ({ label, value }: {
+const Metadata = ({ label, value, grid = false }: {
   label: string;
   value: string | readonly string[] | undefined;
+  /** Lay values out in a grid of up to 4 rows per column (e.g. Tools). */
+  grid?: boolean;
 }) => {
   const values = (typeof value === "string" ? [value] : value || [])
     .filter((item) => item.trim());
   return (
     <div>
       <dt>{label}</dt>
-      <dd>
+      <dd className={grid && values.length ? "project-detail__metadata-grid" : undefined}>
         {values.length
           ? values.map((item) => <span key={item}>{item}</span>)
           : <span className="project-detail__placeholder">To add</span>}
@@ -86,7 +88,7 @@ const ProjectPage = ({ slug }: { slug: string }) => {
           <dl className="project-detail__metadata">
             <Metadata label="Contributors" value={project.contributors} />
             <Metadata label="Duration" value={project.duration} />
-            <Metadata label="Tools" value={project.tools} />
+            <Metadata label="Tools" value={project.tools} grid />
             <div>
               <dt>Links</dt>
               <dd>

@@ -89,8 +89,10 @@ Normal card clicks stay in the same tab; modified clicks still work as links.
 Article content is Markdown, not a browser editor or CMS. Raw HTML is not
 rendered. Project pages use a short page-wide fade without a frame animation; cover
 images stay inside the same horizontal margins as the portfolio.
-The cover, title, and metadata share a 100svh first screen; the article starts
-below it. The cover, title, description, and metadata have a small staggered
-upward fade, disabled for reduced motion. Article images fade in when loaded.
+The cover is about half the screen tall (50svh); the title, description, and
+metadata always show in full below it (a long Tools list can run past the fold),
+followed by the article. The cover, title, description, and metadata have a
+small staggered upward fade, disabled for reduced motion. Article images fade in
+when loaded.
 Same-page section links do not fade the page, and the pinned navbar stays
 separate from page transitions. Browser Back/Forward still restores scroll position.

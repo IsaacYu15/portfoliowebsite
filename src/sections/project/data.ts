@@ -76,7 +76,7 @@ const data: readonly Project[] = [
     contributors: ["Isaac Yu", "Spark Mark"],
     desc: "Gesture Controlled Gaming with Balatro",
     link: "https://github.com/IsaacYu15/GestureControlledInterface/tree/main",
-    tools: ["Lua", "Python", "OpenCV", "MediaPipe"],
+    tools: ["Lua", "Python", "OpenCV", "MediaPipe", "ELM", "Resolume Arena", "SMODS"],
     links: [
       {
         label: "Spark's blog",
