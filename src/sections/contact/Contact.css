@@ -1,0 +1,61 @@
+/* Social icons styled like the "See my work" sticker: cream face, ink border, white rim. */
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+  padding: 44px 16px 52px;
+}
+
+.contact-link {
+  position: relative;
+  display: block;
+  padding: 6px;
+  border-radius: 18px;
+  background: white;
+  box-shadow: 0 8px 18px rgb(43 38 32 / 13%);
+  color: var(--color-ink);
+  text-decoration: none;
+  -webkit-user-drag: none;
+  transition: scale 180ms ease, box-shadow 180ms ease;
+}
+
+/* Desktop: grab the white rim to drag the sticker; the face is the link. */
+@media (min-width: 961px) {
+  .contact-link {
+    cursor: var(--cursor-grab);
+  }
+
+  .contact-link__face {
+    cursor: var(--cursor-arrow);
+  }
+}
+
+.contact-link[data-dragging="true"] {
+  scale: 1.06;
+  box-shadow: 0 18px 34px rgb(43 38 32 / 20%);
+}
+
+.contact-link__face {
+  display: grid;
+  width: 54px;
+  height: 54px;
+  place-items: center;
+  border: 2.5px solid var(--color-ink);
+  border-radius: 13px;
+  background: #fbf3dc;
+  font-size: 26px;
+  transition: background-color 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.contact-link:hover .contact-link__face,
+.contact-link:focus-visible .contact-link__face {
+  border-color: var(--color-accent-blue);
+  background: var(--color-highlight-blue);
+  color: var(--color-accent-blue);
+}
+
+.contact-link:focus-visible {
+  outline: 2px solid var(--color-accent-blue);
+  outline-offset: 4px;
+}

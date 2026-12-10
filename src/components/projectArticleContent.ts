@@ -1,10 +1,13 @@
-export type MediaLayout = "split" | "full" | "grid";
+export type MediaLayout = "split" | "full" | "grid" | "row";
 
 export interface ProjectImage {
+  /** Image path, or a video path ending in .mp4/.webm (plays muted on loop). */
   src?: string;
   alt: string;
   caption?: string;
   size?: "wide" | "tall" | "small" | "square";
+  /** "contain" shows the whole image (e.g. small sprites) instead of cropping. */
+  fit?: "contain";
 }
 
 export interface ProjectMediaConfig {
@@ -26,7 +29,7 @@ export interface ArticleSection {
 function parseMedia(source: string): ProjectMediaConfig | undefined {
   try {
     const value = JSON.parse(source);
-    if (!value || !["split", "full", "grid"].includes(value.layout)) return;
+    if (!value || !["split", "full", "grid", "row"].includes(value.layout)) return;
     if (value.side !== undefined && !["left", "right"].includes(value.side)) return;
     if (!Array.isArray(value.images) || !value.images.length) return;
     if (!value.images.every((image: unknown) => {
@@ -35,7 +38,8 @@ function parseMedia(source: string): ProjectMediaConfig | undefined {
       return typeof item.alt === "string"
         && (item.src === undefined || typeof item.src === "string")
         && (item.caption === undefined || typeof item.caption === "string")
-        && (item.size === undefined || ["wide", "tall", "small", "square"].includes(String(item.size)));
+        && (item.size === undefined || ["wide", "tall", "small", "square"].includes(String(item.size)))
+        && (item.fit === undefined || item.fit === "contain");
     })) return;
     return value;
   } catch {

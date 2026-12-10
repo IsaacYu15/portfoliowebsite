@@ -17,7 +17,7 @@ interface NavigationState {
 }
 
 const NavigationContext = createContext<NavigationState | null>(null);
-const homeAnchors = new Set(["#projects", "#experiences", "#header", "#contact"]);
+const homeAnchors = new Set(["#projects", "#header", "#contact"]);
 const entryKey = "portfolioEntry";
 let nextEntry = 0;
 const createEntry = () => `portfolio-${Date.now()}-${nextEntry++}`;

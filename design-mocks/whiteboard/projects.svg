@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1440" height="1530" viewBox="0 0 1440 1530">
+  <defs>
+    <style>
+      @font-face { font-family: "Caveat"; src: url("../../src/fonts/Caveat/Caveat-VariableFont_wght.ttf"); font-weight: 400 700; }
+      @font-face { font-family: "RedHatDisplay"; src: url("../../src/fonts/RedHatDisplay/RedHatDisplay-VariableFont_wght.ttf"); font-weight: 300 900; }
+      @font-face { font-family: "Crimson Pro"; src: url("../../src/fonts/CrimsonPro/CrimsonPro-Italic-Variable.ttf"); font-weight: 200 900; font-style: italic; }
+      .hand { font-family: "Caveat", "Segoe Print", "Comic Sans MS", cursive; }
+      .sans { font-family: "RedHatDisplay", "Segoe UI", sans-serif; }
+      .serif { font-family: "Crimson Pro", Georgia, serif; font-style: italic; }
+      .meta { font-family: "RedHatDisplay", "Segoe UI", sans-serif; font-size: 14px; fill: #9a958c; }
+      .title { font-family: "RedHatDisplay", "Segoe UI", sans-serif; font-size: 17px; fill: #232222; }
+      .title .name { font-family: "Crimson Pro", Georgia, serif; font-style: italic; font-size: 20px; }
+    </style>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.2" fill="#d5d1c8" />
+    </pattern>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#2b2620" flood-opacity="0.10" />
+    </filter>
+    <filter id="lift" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#2b2620" flood-opacity="0.18" />
+    </filter>
+    <clipPath id="c1"><rect x="100" y="180" width="397" height="496" rx="14" /></clipPath>
+    <clipPath id="c2"><rect x="521" y="180" width="397" height="397" rx="14" /></clipPath>
+    <clipPath id="c3"><rect x="943" y="180" width="397" height="298" rx="14" /></clipPath>
+    <clipPath id="c4"><rect x="943" y="586" width="397" height="529" rx="14" /></clipPath>
+    <clipPath id="c5"><rect x="521" y="685" width="397" height="248" rx="14" /></clipPath>
+    <clipPath id="c6"><rect x="100" y="776" width="397" height="397" rx="14" /></clipPath>
+    <clipPath id="c7"><rect x="521" y="1041" width="397" height="298" rx="14" /></clipPath>
+  </defs>
+
+  <!-- whiteboard canvas -->
+  <rect width="1440" height="1530" fill="#f5f3ef" />
+  <rect width="1440" height="1530" fill="url(#dots)" />
+
+  <!-- board title -->
+  <text x="40" y="58" class="hand" font-size="34" font-weight="700" fill="#232222">isaac's board</text>
+
+  <!-- toolbar -->
+  <g filter="url(#soft)">
+    <rect x="548" y="22" width="344" height="52" rx="16" fill="#ffffff" stroke="#e4e0d8" />
+  </g>
+  <text x="596" y="53" class="sans" font-size="15" font-weight="500" fill="#232222" text-anchor="middle">Home</text>
+  <rect x="642" y="30" width="84" height="36" rx="11" fill="#232222" />
+  <text x="684" y="53" class="sans" font-size="15" font-weight="600" fill="#ffffff" text-anchor="middle">Projects</text>
+  <line x1="732" y1="36" x2="732" y2="60" stroke="#e4e0d8" />
+  <g fill="none" stroke="#232222" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(760 48)"><rect x="-9" y="-6.5" width="18" height="13" rx="2" /><path d="M-9 -5 L0 1.5 L9 -5" /></g>
+    <g transform="translate(792 48)"><path d="M-4 -6 L-9 0 L-4 6 M4 -6 L9 0 L4 6" /></g>
+    <g transform="translate(824 48)"><rect x="-9" y="-9" width="18" height="18" rx="3" /><path d="M-4.5 -1 V5 M-4.5 -4.5 V-4 M-0.5 5 V-1 M-0.5 1.5 C-0.5 -1.5 4.5 -1.8 4.5 1.5 V5" /></g>
+    <g transform="translate(856 48)"><rect x="-10" y="-7" width="20" height="14" rx="4" /><path d="M-2.5 -3.2 L3.5 0 L-2.5 3.2 Z" fill="#232222" /></g>
+  </g>
+
+  <!-- FigJam-style section frame -->
+  <rect x="60" y="80" width="112" height="34" rx="10" fill="#232222" />
+  <text x="116" y="105" class="hand" font-size="26" font-weight="700" fill="#ffffff" text-anchor="middle">projects</text>
+  <text x="186" y="103" class="sans" font-size="14" fill="#8a857c">7 things i've made</text>
+  <text x="1380" y="102" class="hand" font-size="24" fill="#8a857c" text-anchor="end">click a card to read the write-up ↓</text>
+  <g filter="url(#soft)">
+    <rect x="60" y="124" width="1320" height="1346" rx="22" fill="#ffffff" stroke="#e4e0d8" />
+  </g>
+
+  <!-- col A -->
+  <image x="100" y="180" width="397" height="496" clip-path="url(#c1)" preserveAspectRatio="xMidYMid slice" href="../../src/assets/projects/fullstack/animator.png" xlink:href="../../src/assets/projects/fullstack/animator.png" />
+  <text x="100" y="702" class="meta">Full stack</text>
+  <text x="100" y="728" class="title"><tspan class="name">Robotics Animator</tspan> - digital twin interface for</text>
+  <text x="100" y="750" class="title">animating robots</text>
+
+  <!-- hovered card demo -->
+  <g filter="url(#lift)"><rect x="100" y="776" width="397" height="397" rx="14" fill="#ffffff" /></g>
+  <image x="100" y="776" width="397" height="397" clip-path="url(#c6)" preserveAspectRatio="xMidYMid slice" href="../../src/assets/projects/games/gestureControlled.jpg" xlink:href="../../src/assets/projects/games/gestureControlled.jpg" />
+  <text x="100" y="1199" class="meta">Interactive</text>
+  <text x="100" y="1225" class="title"><tspan class="name">Gesture Controlled Gaming</tspan> - projection mapping</text>
+  <text x="100" y="1247" class="title">and gestures for Balatro</text>
+  <g transform="translate(330 1000)">
+    <path d="M0 0 L0 24 L6.5 17.5 L11 28 L15.5 26 L11 15.5 L19.5 15.5 Z" fill="#ff4f9a" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round" />
+    <rect x="16" y="26" width="104" height="26" rx="8" fill="#ff4f9a" />
+    <text x="68" y="44" class="sans" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">view project →</text>
+  </g>
+
+  <!-- col B -->
+  <image x="521" y="180" width="397" height="397" clip-path="url(#c2)" preserveAspectRatio="xMidYMid slice" href="../../src/assets/projects/fullstack/hackthenorth-staticsite.png" xlink:href="../../src/assets/projects/fullstack/hackthenorth-staticsite.png" />
+  <text x="521" y="603" class="meta">Frontend</text>
+  <text x="521" y="629" class="title"><tspan class="name">Hack the North</tspan> - frontend for canada's largest</text>
+  <text x="521" y="651" class="title">hackathon</text>
+
+  <image x="521" y="685" width="397" height="248" clip-path="url(#c5)" preserveAspectRatio="xMidYMid slice" href="../../src/assets/projects/animation/flocking.png" xlink:href="../../src/assets/projects/animation/flocking.png" />
+  <text x="521" y="959" class="meta">Simulation</text>
+  <text x="521" y="985" class="title"><tspan class="name">Flocking Model</tspan> - simulating schools of fish</text>
+
+  <image x="521" y="1041" width="397" height="298" clip-path="url(#c7)" preserveAspectRatio="xMidYMid slice" href="../../src/assets/projects/games/splat.png" xlink:href="../../src/assets/projects/games/splat.png" />
+  <text x="521" y="1365" class="meta">Games</text>
+  <text x="521" y="1391" class="title"><tspan class="name">SPLAT!</tspan> - mobile platformer</text>
+
+  <!-- col C -->
+  <image x="943" y="180" width="397" height="298" clip-path="url(#c3)" preserveAspectRatio="xMidYMid slice" href="../../src/assets/projects/animation/monkey.png" xlink:href="../../src/assets/projects/animation/monkey.png" />
+  <text x="943" y="504" class="meta">2024 / Graphics</text>
+  <text x="943" y="530" class="title"><tspan class="name">Raytracing</tspan> - rendering 3D models</text>
+
+  <image x="943" y="586" width="397" height="529" clip-path="url(#c4)" preserveAspectRatio="xMidYMid slice" href="../../src/assets/projects/animation/procedural.png" xlink:href="../../src/assets/projects/animation/procedural.png" />
+  <text x="943" y="1141" class="meta">Animation</text>
+  <text x="943" y="1167" class="title"><tspan class="name">Procedural Animation</tspan> - real time walking</text>
+  <text x="943" y="1189" class="title">animations for spiders</text>
+
+  <!-- small sticky in the empty corner -->
+  <g transform="translate(1000 1250) rotate(4)">
+    <g filter="url(#soft)"><rect width="190" height="130" fill="#ffe27a" /></g>
+    <text x="18" y="44" class="hand" font-size="27" fill="#232222">more coming</text>
+    <text x="18" y="74" class="hand" font-size="27" fill="#232222">soon — currently</text>
+    <text x="18" y="104" class="hand" font-size="27" fill="#232222">building ✎</text>
+  </g>
+</svg>

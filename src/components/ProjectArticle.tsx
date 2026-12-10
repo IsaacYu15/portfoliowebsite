@@ -7,8 +7,28 @@ const imageUrl = (src: string) => /^(?:[a-z]+:|\/\/|\/)/i.test(src)
   ? src
   : `${import.meta.env.BASE_URL}${src.replace(/^\.\//, "")}`;
 
+const isVideo = (src?: string) => /\.(?:mp4|webm)(?:[?#].*)?$/i.test(src || "");
+const prefersReducedMotion = () =>
+  typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 function ImageVisual({ image }: { image: ProjectImage }) {
   const [failed, setFailed] = useState(false);
+  if (image.src && !failed && isVideo(image.src)) {
+    const still = prefersReducedMotion();
+    return (
+      <video
+        src={imageUrl(image.src)}
+        aria-label={image.alt}
+        muted
+        loop
+        playsInline
+        autoPlay={!still}
+        controls={still}
+        preload="metadata"
+        onError={() => setFailed(true)}
+      />
+    );
+  }
   if (!image.src || failed) {
     return (
       <span className="project-media__placeholder">
@@ -43,7 +63,8 @@ function MediaLayout({ config }: {
     <div className={`project-media project-media--${config.layout}`}>
       {config.images.map((image, index) => (
         <figure
-          className={`project-media__item${image.size ? ` project-media__item--${image.size}` : ""}`}
+          className={`project-media__item${image.size ? ` project-media__item--${image.size}` : ""}${
+            image.fit ? ` project-media__item--${image.fit}` : ""}`}
           key={`${image.src || image.alt}-${index}`}
         >
           <div className="project-media__visual">

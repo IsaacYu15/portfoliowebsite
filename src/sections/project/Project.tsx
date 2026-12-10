@@ -4,11 +4,7 @@ import "./ProjectFeed.css";
 
 const Project = () => {
   return (
-    <section
-      id="projects"
-      aria-label="Projects"
-      className="project-section"
-    >
+    <section id="projects" aria-label="Projects" className="project-section">
       <div className="project-feed">
         {data.map((project) => (
           <ProjectCard key={project.link} project={project} />

@@ -29,18 +29,32 @@ test cases are included.
 
 ## Editing the portfolio
 
-- `src/sections/header/Header.tsx`: introduction and headshot.
+- `src/sections/header/Header.tsx`: the home "whiteboard" collage — a centred
+  polaroid with the name as its caption, plus about, school, company-logo, and
+  experience notes. Each item is a
+  `BoardItem` placed with `x`/`y`/`rotate` in a 1440×900 board coordinate space;
+  the board scales down to fit the window's width and height on desktop. Items can be dragged with a mouse or
+  pen (positions reset on reload). At 960px and below the notes stack instead.
 - `src/sections/experiences/data.ts`: work history, stored oldest first and
-  displayed newest first without modifying the data.
+  displayed newest first. The green note shows one line per role as
+  `shortPosition @ shortCompany` (falling back to `position`/`company`); the
+  small blue note shows the logo of the last hovered role (the latest by default).
+  `logoBackground` sets the tile colour behind transparent logos (Warp uses black).
 - `src/sections/project/data.ts`: project slugs, descriptions, images, metadata,
-  and source/demo links.
-- `src/sections/contact/Contact.tsx`: email and social links.
+  and source/demo links. Each card's caption is its `desc`, written as a short
+  title-cased line that names the project (e.g. "Rendering 3D Models in C++").
+  The grey line above it is the start year from `duration` plus the optional
+  `type` (e.g. `2025 – Hack the North`). The full `duration` still appears on
+  the project page.
+- `src/sections/contact/links.ts`: email and social links shown in the footer.
 - `src/types.ts`: shared experience and project models.
-- `src/styles.css`: local fonts, Tailwind theme colors, and shared base styles.
+- `src/styles.css`: local fonts (including the handwritten Caveat), Tailwind
+  theme colors, the dotted board background, and shared base styles.
 
 Layout uses Tailwind utilities and component CSS files. Images and fonts are
 bundled from `src/assets/` and `src/fonts/`; files in `public/` are copied directly
-to the build.
+to the build. Design mocks live in `design-mocks/` (`design-mocks/whiteboard/`
+for the current look).
 
 ## Writing project articles
 
@@ -61,6 +75,11 @@ Normal card clicks stay in the same tab; modified clicks still work as links.
   root-relative-to-the-site path such as
   `![Description](./project-media/render.jpg)`. Local image paths are resolved
   against Vite's base URL so repository-subdirectory deployments work.
+- In a `project-media` block, an `.mp4`/`.webm` `src` plays as a muted, looping
+  video (with controls instead of autoplay for reduced motion), and
+  `"fit": "contain"` shows a small image or sprite whole instead of cropping it.
+  `"layout": "row"` places items side by side at equal height (portrait by
+  default, 16:9 with `"size": "wide"`), stacking on phones.
 - A project without an article still has its cover, metadata, and source/demo
   link, with a short **Write-up coming soon** state below.
 - Add optional resources with a project's `links` array. Each entry accepts

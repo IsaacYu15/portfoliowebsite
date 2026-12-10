@@ -86,13 +86,21 @@
   color: #59625a;
 }
 
-.project-media .project-media__visual > img {
+.project-media .project-media__visual > img,
+.project-media .project-media__visual > video {
   display: block;
   width: 100%;
   height: 100%;
   margin: 0;
   border-radius: 0;
   object-fit: cover;
+}
+
+/* Small sprites/illustrations: show the whole thing, crisp, with breathing room. */
+.project-media .project-media__item--contain .project-media__visual > img {
+  padding: 12%;
+  object-fit: contain;
+  image-rendering: pixelated;
 }
 
 .project-media--split .project-media__visual {
@@ -108,8 +116,32 @@
   aspect-ratio: 16 / 9;
 }
 
-.project-media--full .project-media__visual > img {
+.project-media--full .project-media__visual > img,
+.project-media--full .project-media__visual > video {
   object-fit: contain;
+}
+
+/* Row: items side by side at the same height. Default items are portrait (3:4),
+   "wide" items are 16:9; flex-grow matches each aspect ratio so heights line up. */
+.project-media--row {
+  display: flex;
+  gap: 16px;
+}
+
+.project-media--row .project-media__item {
+  flex: 0.75 1 0;
+}
+
+.project-media--row .project-media__visual {
+  aspect-ratio: 3 / 4;
+}
+
+.project-media--row .project-media__item--wide {
+  flex: 1.7778 1 0;
+}
+
+.project-media--row .project-media__item--wide .project-media__visual {
+  aspect-ratio: 16 / 9;
 }
 
 .project-media__placeholder {
@@ -226,6 +258,18 @@
   }
 
   .project-media--full .project-media__visual {
+    aspect-ratio: 4 / 3;
+  }
+
+  .project-media--row {
+    flex-direction: column;
+  }
+
+  .project-media--row .project-media__item {
+    flex: none;
+  }
+
+  .project-media--row .project-media__item:not(.project-media__item--wide) .project-media__visual {
     aspect-ratio: 4 / 3;
   }
 }

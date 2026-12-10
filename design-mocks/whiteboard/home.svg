@@ -1,0 +1,202 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1440" height="900" viewBox="0 0 1440 900">
+  <defs>
+    <style>
+      @font-face { font-family: "Caveat"; src: url("../../src/fonts/Caveat/Caveat-VariableFont_wght.ttf"); font-weight: 400 700; }
+      @font-face { font-family: "RedHatDisplay"; src: url("../../src/fonts/RedHatDisplay/RedHatDisplay-VariableFont_wght.ttf"); font-weight: 300 900; }
+      @font-face { font-family: "Crimson Pro"; src: url("../../src/fonts/CrimsonPro/CrimsonPro-Variable.ttf"); font-weight: 200 900; }
+      .hand { font-family: "Caveat", "Segoe Print", "Comic Sans MS", cursive; }
+      .sans { font-family: "RedHatDisplay", "Segoe UI", sans-serif; }
+      .serif { font-family: "Crimson Pro", Georgia, serif; }
+    </style>
+    <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.2" fill="#d5d1c8" />
+    </pattern>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="8" stdDeviation="9" flood-color="#2b2620" flood-opacity="0.13" />
+    </filter>
+    <filter id="soft" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#2b2620" flood-opacity="0.12" />
+    </filter>
+    <clipPath id="photo-clip"><rect x="12" y="12" width="206" height="218" /></clipPath>
+    <clipPath id="logo-uw"><rect x="22" y="52" width="44" height="44" rx="10" /></clipPath>
+    <clipPath id="logo-row"><rect width="26" height="26" rx="7" /></clipPath>
+  </defs>
+
+  <!-- whiteboard canvas -->
+  <rect width="1440" height="900" fill="#f5f3ef" />
+  <rect width="1440" height="900" fill="url(#dots)" />
+
+  <!-- board title (top-left) -->
+  <text x="40" y="58" class="hand" font-size="34" font-weight="700" fill="#232222">isaac's board</text>
+  <text x="40" y="80" class="sans" font-size="13" fill="#8a857c">portfolio / home</text>
+
+  <!-- toolbar -->
+  <g filter="url(#soft)">
+    <rect x="548" y="22" width="344" height="52" rx="16" fill="#ffffff" stroke="#e4e0d8" />
+  </g>
+  <rect x="556" y="30" width="80" height="36" rx="11" fill="#232222" />
+  <text x="596" y="53" class="sans" font-size="15" font-weight="600" fill="#ffffff" text-anchor="middle">Home</text>
+  <text x="684" y="53" class="sans" font-size="15" font-weight="500" fill="#232222" text-anchor="middle">Projects</text>
+  <line x1="732" y1="36" x2="732" y2="60" stroke="#e4e0d8" />
+  <g fill="none" stroke="#232222" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(760 48)"><rect x="-9" y="-6.5" width="18" height="13" rx="2" /><path d="M-9 -5 L0 1.5 L9 -5" /></g>
+    <g transform="translate(792 48)"><path d="M-4 -6 L-9 0 L-4 6 M4 -6 L9 0 L4 6" /></g>
+    <g transform="translate(824 48)"><rect x="-9" y="-9" width="18" height="18" rx="3" /><path d="M-4.5 -1 V5 M-4.5 -4.5 V-4 M-0.5 5 V-1 M-0.5 1.5 C-0.5 -1.5 4.5 -1.8 4.5 1.5 V5" /></g>
+    <g transform="translate(856 48)"><rect x="-10" y="-7" width="20" height="14" rx="4" /><path d="M-2.5 -3.2 L3.5 0 L-2.5 3.2 Z" fill="#232222" /></g>
+  </g>
+
+  <!-- 1. polaroid photo -->
+  <g transform="translate(222 140) rotate(-6)">
+    <g filter="url(#shadow)"><rect width="230" height="286" rx="4" fill="#ffffff" /></g>
+    <image x="12" y="12" width="206" height="218" clip-path="url(#photo-clip)" preserveAspectRatio="xMidYMid slice" href="../../src/assets/portrait-overlook.jpg" xlink:href="../../src/assets/portrait-overlook.jpg" />
+    <text x="20" y="266" class="hand" font-size="27" fill="#232222">me, on a good day</text>
+    <rect x="78" y="-14" width="78" height="26" fill="#f4dd93" opacity="0.8" transform="rotate(4 117 -1)" />
+  </g>
+
+  <!-- 2. yellow sticky: one-liner -->
+  <g transform="translate(790 104) rotate(3)">
+    <g filter="url(#shadow)"><rect width="270" height="250" fill="#ffe27a" /></g>
+    <text x="22" y="36" class="sans" font-size="13" fill="#5c5135">about me —</text>
+    <rect x="20" y="96" width="146" height="30" fill="#e2ebff" />
+    <g class="serif" font-size="29" font-weight="700" fill="#232222">
+      <text x="22" y="84">I like to make</text>
+      <text x="22" y="118"><tspan fill="#2454eb">interactive</tspan> things</text>
+      <text x="22" y="152">and architect</text>
+      <text x="22" y="186">thoughtful systems.</text>
+    </g>
+    <text x="22" y="226" class="sans" font-size="13" fill="#5c5135">software · graphics · games</text>
+  </g>
+
+  <!-- 3. white index card: interests -->
+  <g transform="translate(1108 104) rotate(-3)">
+    <g filter="url(#shadow)"><rect width="280" height="182" rx="3" fill="#ffffff" /></g>
+    <text x="20" y="32" class="sans" font-size="13" fill="#5f5a52">Isaac Yu — software engineer</text>
+    <text x="20" y="62" class="hand" font-size="25" fill="#232222">things i nerd out about:</text>
+    <g class="sans" font-size="13" fill="#2454eb">
+      <rect x="20" y="76" width="130" height="26" rx="5" fill="#e2ebff" /><text x="32" y="94">computer graphics</text>
+      <rect x="158" y="76" width="102" height="26" rx="5" fill="#e2ebff" /><text x="170" y="94">game engines</text>
+      <rect x="20" y="110" width="80" height="26" rx="5" fill="#e2ebff" /><text x="32" y="128">full stack</text>
+      <rect x="108" y="110" width="72" height="26" rx="5" fill="#e2ebff" /><text x="120" y="128">robotics</text>
+      <rect x="188" y="110" width="80" height="26" rx="5" fill="#e2ebff" /><text x="198" y="128">simulation</text>
+      <rect x="20" y="144" width="150" height="26" rx="5" fill="#e2ebff" /><text x="32" y="162">interactive installs</text>
+    </g>
+  </g>
+
+  <!-- 4. purple sticky: school -->
+  <g transform="translate(142 476) rotate(-3)">
+    <g filter="url(#shadow)"><rect width="262" height="214" fill="#cdb9f4" /></g>
+    <text x="22" y="34" class="sans" font-size="13" fill="#4b3f6b">currently studying</text>
+    <image x="22" y="52" width="44" height="44" clip-path="url(#logo-uw)" preserveAspectRatio="xMidYMid slice" href="../../src/assets/company/UWaterloo.jpeg" xlink:href="../../src/assets/company/UWaterloo.jpeg" />
+    <text x="78" y="70" class="sans" font-size="20" font-weight="700" fill="#232222">Systems Design</text>
+    <text x="78" y="94" class="sans" font-size="20" font-weight="700" fill="#232222">Engineering</text>
+    <text x="22" y="132" class="sans" font-size="15" fill="#4b3f6b">@ University of Waterloo</text>
+    <text x="22" y="186" class="hand" font-size="25" fill="#232222">go geese</text>
+    <path d="M98 180 q10 -10 20 0 t20 0" fill="none" stroke="#232222" stroke-width="2" stroke-linecap="round" />
+  </g>
+
+  <!-- 5. green card: experience -->
+  <g transform="translate(1058 330) rotate(2)">
+    <g filter="url(#shadow)"><rect width="300" height="316" fill="#c9eed6" /></g>
+    <text x="20" y="34" class="sans" font-size="13" fill="#2f5a43">places i've worked</text>
+    <g class="sans">
+      <g transform="translate(20 52)">
+        <image width="26" height="26" clip-path="url(#logo-row)" preserveAspectRatio="xMidYMid slice" href="../../src/assets/company/BitGo.jpg" xlink:href="../../src/assets/company/BitGo.jpg" />
+        <text x="36" y="11" font-size="14" font-weight="700" fill="#232222">BitGo</text>
+        <text x="36" y="26" font-size="12" fill="#3d5a4a">Software Engineer Intern</text>
+        <text x="260" y="11" font-size="12" fill="#5b7766" text-anchor="end">2026</text>
+      </g>
+      <g transform="translate(20 94)">
+        <image width="26" height="26" clip-path="url(#logo-row)" preserveAspectRatio="xMidYMid slice" href="../../src/assets/company/UWaterloo.jpeg" xlink:href="../../src/assets/company/UWaterloo.jpeg" />
+        <text x="36" y="11" font-size="14" font-weight="700" fill="#232222">University of Waterloo</text>
+        <text x="36" y="26" font-size="12" fill="#3d5a4a">Graphics Research Assistant</text>
+        <text x="260" y="11" font-size="12" fill="#5b7766" text-anchor="end">2026</text>
+      </g>
+      <g transform="translate(20 136)">
+        <image width="26" height="26" clip-path="url(#logo-row)" preserveAspectRatio="xMidYMid slice" href="../../src/assets/company/TTC.png" xlink:href="../../src/assets/company/TTC.png" />
+        <text x="36" y="11" font-size="14" font-weight="700" fill="#232222">TTC</text>
+        <text x="36" y="26" font-size="12" fill="#3d5a4a">Software Engineer Intern</text>
+        <text x="260" y="11" font-size="12" fill="#5b7766" text-anchor="end">2025</text>
+      </g>
+      <g transform="translate(20 178)">
+        <image width="26" height="26" clip-path="url(#logo-row)" preserveAspectRatio="xMidYMid slice" href="../../src/assets/company/SpritesAi.jpg" xlink:href="../../src/assets/company/SpritesAi.jpg" />
+        <text x="36" y="11" font-size="14" font-weight="700" fill="#232222">Sprites Ai (YC)</text>
+        <text x="36" y="26" font-size="12" fill="#3d5a4a">Software Engineer Intern</text>
+        <text x="260" y="11" font-size="12" fill="#5b7766" text-anchor="end">2024</text>
+      </g>
+      <g transform="translate(20 220)">
+        <image width="26" height="26" clip-path="url(#logo-row)" preserveAspectRatio="xMidYMid slice" href="../../src/assets/company/CompulsionGames.png" xlink:href="../../src/assets/company/CompulsionGames.png" />
+        <text x="36" y="11" font-size="14" font-weight="700" fill="#232222">Compulsion Games (Xbox)</text>
+        <text x="36" y="26" font-size="12" fill="#3d5a4a">Engine/Tools Programmer</text>
+        <text x="260" y="11" font-size="12" fill="#5b7766" text-anchor="end">2024</text>
+      </g>
+      <g transform="translate(20 262)">
+        <image width="26" height="26" clip-path="url(#logo-row)" preserveAspectRatio="xMidYMid slice" href="../../src/assets/company/SunnyBrook.png" xlink:href="../../src/assets/company/SunnyBrook.png" />
+        <text x="36" y="11" font-size="14" font-weight="700" fill="#232222">Sunnybrook</text>
+        <text x="36" y="26" font-size="12" fill="#3d5a4a">Software Developer Intern</text>
+        <text x="260" y="11" font-size="12" fill="#5b7766" text-anchor="end">2022, 2023</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- 6. blue sticky: socials -->
+  <g transform="translate(1092 686) rotate(-4)">
+    <g filter="url(#shadow)"><rect width="230" height="140" fill="#bfd4ff" /></g>
+    <text x="20" y="42" class="hand" font-size="32" font-weight="700" fill="#232222">say hi!</text>
+    <g class="sans" font-size="15" fill="#1f3b8f" text-decoration="underline">
+      <text x="20" y="82">email ↗</text>
+      <text x="120" y="82">github ↗</text>
+      <text x="20" y="114">linkedin ↗</text>
+      <text x="120" y="114">youtube ↗</text>
+    </g>
+  </g>
+
+  <!-- name, center -->
+  <text x="470" y="352" class="hand" font-size="38" fill="#2454eb" transform="rotate(-8 470 352)">hi, i'm</text>
+  <text x="720" y="478" class="hand" font-size="156" font-weight="700" fill="#232222" text-anchor="middle">Isaac Yu</text>
+  <path d="M512 506 C 610 490, 700 516, 790 501 S 900 490, 932 498" fill="none" stroke="#2454eb" stroke-width="5" stroke-linecap="round" />
+  <!-- sparkle -->
+  <g transform="translate(968 404)" fill="none" stroke="#232222" stroke-width="2.5" stroke-linecap="round">
+    <path d="M0 -16 V16 M-16 0 H16 M-9 -9 L-5 -5 M9 -9 L5 -5 M-9 9 L-5 5 M9 9 L5 5" />
+  </g>
+
+  <!-- controller doodle (sticker) -->
+  <g transform="translate(626 214) rotate(12)">
+    <path d="M-50 0 C-50 -25 -30 -30 -15 -25 L15 -25 C30 -30 50 -25 50 0 C55 30 35 40 25 25 L-25 25 C-35 40 -55 30 -50 0Z" fill="#ffffff" stroke="#ffffff" stroke-width="14" stroke-linejoin="round" filter="url(#soft)" />
+    <path d="M-50 0 C-50 -25 -30 -30 -15 -25 L15 -25 C30 -30 50 -25 50 0 C55 30 35 40 25 25 L-25 25 C-35 40 -55 30 -50 0Z" fill="#ffffff" stroke="#232222" stroke-width="2.5" stroke-linejoin="round" />
+    <path d="M-30 -2 H-16 M-23 -9 V5" stroke="#232222" stroke-width="2.5" stroke-linecap="round" />
+    <circle cx="20" cy="-6" r="3.5" fill="#2454eb" />
+    <circle cx="30" cy="3" r="3.5" fill="#ff4f9a" />
+  </g>
+
+  <!-- wireframe cube doodle (sticker) -->
+  <g transform="translate(486 770) rotate(-8)">
+    <path d="M0 -34 L32 -16 L32 22 L0 40 L-32 22 L-32 -16 Z" fill="#ffffff" stroke="#ffffff" stroke-width="14" stroke-linejoin="round" filter="url(#soft)" />
+    <g fill="none" stroke="#232222" stroke-width="2.5" stroke-linejoin="round">
+      <path d="M0 -34 L32 -16 L32 22 L0 40 L-32 22 L-32 -16 Z" />
+      <path d="M-32 -16 L0 2 L32 -16 M0 2 V40" />
+    </g>
+  </g>
+
+  <!-- see my work card -->
+  <g transform="translate(592 634) rotate(-3)">
+    <g filter="url(#shadow)"><rect x="-8" y="-8" width="276" height="116" rx="22" fill="#ffffff" /></g>
+    <rect width="260" height="100" rx="16" fill="#fbf3dc" stroke="#232222" stroke-width="2.5" />
+    <text x="130" y="46" class="sans" font-size="25" font-weight="700" fill="#232222" text-anchor="middle">See my work ↘</text>
+    <text x="130" y="76" class="sans" font-size="16" fill="#5f5a52" text-anchor="middle">games, graphics &amp; more</text>
+  </g>
+
+  <!-- multiplayer cursors -->
+  <g transform="translate(944 520)">
+    <path d="M0 0 L0 24 L6.5 17.5 L11 28 L15.5 26 L11 15.5 L19.5 15.5 Z" fill="#ff4f9a" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round" />
+    <rect x="16" y="26" width="58" height="24" rx="7" fill="#ff4f9a" />
+    <text x="45" y="43" class="sans" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">isaac</text>
+  </g>
+  <g transform="translate(866 712)">
+    <path d="M0 0 L0 24 L6.5 17.5 L11 28 L15.5 26 L11 15.5 L19.5 15.5 Z" fill="#2454eb" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round" />
+    <rect x="16" y="26" width="46" height="24" rx="7" fill="#2454eb" />
+    <text x="39" y="43" class="sans" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">you</text>
+  </g>
+
+  <!-- hint -->
+  <text x="720" y="842" class="hand" font-size="26" fill="#8a857c" text-anchor="middle">psst — you can drag things around</text>
+</svg>

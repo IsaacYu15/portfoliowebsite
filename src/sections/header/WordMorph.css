@@ -15,7 +15,7 @@
   line-height: inherit;
   letter-spacing: inherit;
   white-space: nowrap;
-  cursor: pointer;
+  cursor: var(--cursor-arrow);
 }
 
 .word-morph__trigger::before {
@@ -39,6 +39,10 @@
   transform: translateY(0) scale(1);
   transition: opacity 160ms ease, transform 200ms ease;
   transition-delay: var(--morph-delay);
+}
+
+.word-morph__letters {
+  font-style: normal;
 }
 
 .word-morph__letters,

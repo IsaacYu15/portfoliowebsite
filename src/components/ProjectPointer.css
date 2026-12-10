@@ -3,24 +3,37 @@
   z-index: 80;
   top: 0;
   left: 0;
+  display: block;
   width: max-content;
-  max-width: min(440px, calc(100vw - 24px));
-  padding: 0.025em 0.2em 0.05em 0.08em;
-  border-radius: 0;
-  background: var(--color-highlight-blue);
-  color: var(--color-accent-blue);
-  font-size: 24px;
   pointer-events: none;
   will-change: transform;
 }
 
-.project-pointer__title {
+.project-pointer svg {
   display: block;
-  color: var(--color-accent-blue);
-  font-family: "Unbounded", sans-serif;
-  font-size: 24px;
-  font-style: italic;
-  font-weight: 300;
-  line-height: 1.17;
-  text-transform: uppercase;
+  width: 22px;
+  height: 30px;
+  filter: drop-shadow(0 2px 3px rgb(43 38 32 / 22%));
+}
+
+.project-pointer path {
+  fill: var(--color-cursor-pink);
+  stroke: white;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
+.project-pointer__tag {
+  display: block;
+  margin: -4px 0 0 16px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--color-cursor-pink);
+  box-shadow: 0 3px 8px rgb(43 38 32 / 18%);
+  color: white;
+  font-family: "RedHatDisplay", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 18px;
+  white-space: nowrap;
 }

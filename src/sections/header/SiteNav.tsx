@@ -1,12 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { socialLinks } from "../contact/links";
+import { useProjectNavigation } from "../../navigation/ProjectNavigation";
 import BubbleLink from "./BubbleLink";
 import "./SiteNav.css";
-
-const socialOrder = ["GitHub", "Email Isaac", "YouTube", "LinkedIn"];
-const navSocialLinks = [...socialLinks].sort(
-  (a, b) => socialOrder.indexOf(a.label) - socialOrder.indexOf(b.label),
-);
 
 const SiteNav = () => {
   const dock = useRef<HTMLDivElement>(null);
@@ -14,11 +9,21 @@ const SiteNav = () => {
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const [peek, setPeek] = useState(false);
-  const open = !scrolled || hovered || focused || peek;
+  const [section, setSection] = useState<"home" | "projects">("home");
+  const { route } = useProjectNavigation();
+  // On the home page the nav starts open; on project pages it starts tucked away.
+  const open = (route.kind === "home" && !scrolled) || hovered || focused || peek;
+  const active = route.kind === "home" ? section : null;
 
   useEffect(() => {
     const onScroll = () => {
       setScrolled(window.scrollY > 32);
+      const projects = document.getElementById("projects");
+      setSection(
+        projects && projects.getBoundingClientRect().top <= window.innerHeight * 0.45
+          ? "projects"
+          : "home",
+      );
       setHovered(false);
       setPeek(false);
     };
@@ -36,7 +41,7 @@ const SiteNav = () => {
       window.removeEventListener("scroll", onScroll);
       document.removeEventListener("pointerdown", onOutsidePointer);
     };
-  }, []);
+  }, [route]);
 
   return (
     <div
@@ -85,20 +90,8 @@ const SiteNav = () => {
         <span aria-hidden="true" />
       </button>
       <nav id="main-navigation" className="site-nav" aria-label="Main navigation">
-    <BubbleLink href="#projects" label="Projects" />
-    <BubbleLink href="#experiences" label="Experience" />
-    <span className="site-nav__divider" aria-hidden="true" />
-    <div className="site-nav__social" role="group" aria-label="Social links">
-      {navSocialLinks.map(({ label, href, icon: Icon }) => (
-        <BubbleLink
-          key={label}
-          href={href}
-          label={label}
-          icon={<Icon aria-hidden="true" />}
-          external={!href.startsWith("mailto:")}
-        />
-      ))}
-    </div>
+        <BubbleLink href="#header" label="Home" active={active === "home"} />
+        <BubbleLink href="#projects" label="Projects" active={active === "projects"} />
       </nav>
     </div>
   );

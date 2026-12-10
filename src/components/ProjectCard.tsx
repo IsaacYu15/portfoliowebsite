@@ -7,24 +7,29 @@ interface ProjectCardProps {
   project: Project;
 }
 
+/** Start year + type, e.g. duration "Mar 2025 - Sep 2025" → "2025 – Hack the North". */
+const projectMeta = ({ duration, type }: Project) => {
+  const startYear = duration?.match(/\d{4}/)?.[0];
+  return [startYear, type].filter(Boolean).join(" – ");
+};
+
 const ProjectCard = ({ project }: ProjectCardProps) => {
   const card = useRef<HTMLAnchorElement>(null);
-  const frame = useRef<HTMLDivElement>(null);
   const point = useRef({ x: 0, y: 0 });
   const dismissedByKeyboard = useRef(false);
   const [mode, setMode] = useState<"pointer" | "focus" | null>(null);
+  const meta = projectMeta(project);
 
   useLayoutEffect(() => {
-    const imageFrame = frame.current;
     const link = card.current;
-    if (!imageFrame || !link) return;
+    if (!link) return;
     const resize = () => {
       const gap = parseFloat(getComputedStyle(link).getPropertyValue("--feed-gap")) || 0;
-      link.style.gridRowEnd = `span ${Math.ceil(imageFrame.getBoundingClientRect().height + gap)}`;
+      link.style.gridRowEnd = `span ${Math.ceil(link.getBoundingClientRect().height + gap)}`;
     };
     resize();
     const observer = new ResizeObserver(resize);
-    observer.observe(imageFrame);
+    observer.observe(link);
     return () => observer.disconnect();
   }, []);
 
@@ -60,8 +65,19 @@ const ProjectCard = ({ project }: ProjectCardProps) => {
       className="project-card"
       href={projectHref(project.slug)}
       data-project-slug={project.slug}
+      data-cursor={mode === "pointer"}
       aria-label={`${project.title}: ${project.desc}`}
-      onClick={() => setMode(null)}
+      draggable={false}
+      onClick={(event) => {
+        // Selecting caption text shouldn't open the project on mouse-up.
+        const selection = window.getSelection();
+        if (selection && !selection.isCollapsed &&
+            event.currentTarget.contains(selection.anchorNode)) {
+          event.preventDefault();
+          return;
+        }
+        setMode(null);
+      }}
       onPointerEnter={(event) => {
         if (event.pointerType === "touch") return;
         dismissedByKeyboard.current = false;
@@ -89,13 +105,18 @@ const ProjectCard = ({ project }: ProjectCardProps) => {
       }}
       onBlur={() => setMode(null)}
     >
-      <div ref={frame} className="project-card__frame">
+      <div className="project-card__frame">
         <img
           src={project.source[0]}
           alt={`${project.title} preview`}
           loading="lazy"
           decoding="async"
+          draggable={false}
         />
+      </div>
+      <div className="project-card__caption">
+        {meta && <p className="project-card__date">{meta}</p>}
+        <p className="project-card__desc">{project.desc}</p>
       </div>
       {mode && <ProjectPointer project={project} point={point} mode={mode} />}
     </a>
