@@ -41,14 +41,18 @@ const ProjectPage = ({ slug }: { slug: string }) => {
   const project = projects.find((item) => item.slug === slug);
   const article = articles[`../content/projects/${slug}.md`];
   const github = project?.link.startsWith("https://github.com/");
-  const video = /youtu(?:be\.com|\.be)/.test(project?.link || "");
+  const isVideoLink = (href: string) => /(?:youtu(?:be\.com|\.be)|loom\.com)/i.test(href);
+  const video = isVideoLink(project?.link || "");
   const links: ProjectResource[] = project ? [
     {
-      label: github ? "GitHub" : video ? "Watch video" : "Project link",
+      label: github ? "GitHub" : video ? "Demo" : "Project link",
       href: project.link,
       icon: github ? "github" : video ? "video" : "link",
     },
-    ...(project.links || []).filter((link) => link.href !== project.link),
+    ...(project.links || []).filter((link) => link.href !== project.link).map((link) =>
+      link.icon === "video" || isVideoLink(link.href)
+        ? { ...link, label: "Demo", icon: "video" as const }
+        : link),
   ] : [];
 
   useEffect(() => {

@@ -18,6 +18,7 @@ function ImageVisual({ image }: { image: ProjectImage }) {
     return (
       <video
         src={imageUrl(image.src)}
+        title="Demo"
         aria-label={image.alt}
         muted
         loop
@@ -39,8 +40,13 @@ function ImageVisual({ image }: { image: ProjectImage }) {
         </svg>
         <span>{image.alt}</span>
         <span className="project-media__placeholder-note">
-          {failed ? "Image unavailable" : "Image placeholder"}
+          {failed ? (isVideo(image.src) ? "Video unavailable" : "Image unavailable") : "Image placeholder"}
         </span>
+        {failed && isVideo(image.src) && (
+          <button type="button" onClick={() => setFailed(false)}>
+            Retry video
+          </button>
+        )}
       </span>
     );
   }

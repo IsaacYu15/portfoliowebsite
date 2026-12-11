@@ -54,7 +54,10 @@
   --project-ratio: 1;
 }
 
-.project-card[data-cursor="true"] {
+/* While the pink "view project" cursor follows the mouse, hide the real one
+   (including over caption text, which otherwise shows the I-beam). */
+.project-card[data-cursor="true"],
+.project-card[data-cursor="true"] * {
   cursor: none;
 }
 

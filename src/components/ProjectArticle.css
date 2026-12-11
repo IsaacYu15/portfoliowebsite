@@ -107,6 +107,23 @@
   aspect-ratio: 4 / 3;
 }
 
+.project-media--split .project-media__visual > video {
+  object-fit: contain;
+}
+
+.project-detail[data-project-detail="flocking-model"] .project-media__visual {
+  background: transparent;
+}
+
+.project-detail[data-project-detail="flocking-model"] .project-media__visual > video {
+  object-fit: cover;
+}
+
+.project-media--split .project-media__item--contain .project-media__visual > img {
+  padding: 0;
+  image-rendering: auto;
+}
+
 .project-media--full {
   display: grid;
   gap: 24px;
@@ -142,6 +159,23 @@
 
 .project-media--row .project-media__item--wide .project-media__visual {
   aspect-ratio: 16 / 9;
+}
+
+.project-detail[data-project-detail="procedural-animation"] .project-media--row .project-media__item:not(.project-media__item--wide) .project-media__visual {
+  aspect-ratio: 1;
+}
+
+.project-detail[data-project-detail="procedural-animation"] .project-media--row + .project-media--row {
+  margin-top: 16px;
+}
+
+.project-detail[data-project-detail="procedural-animation"] .project-media--split {
+  width: 60%;
+  justify-self: center;
+}
+
+.project-detail[data-project-detail="procedural-animation"] video[src$="/walking-terrain.mp4"] {
+  transform: scale(1.12);
 }
 
 .project-media__placeholder {

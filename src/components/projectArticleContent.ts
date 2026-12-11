@@ -47,7 +47,7 @@ function parseMedia(source: string): ProjectMediaConfig | undefined {
   }
 }
 
-// Only top-level level-two headings start sections; headings inside code stay intact.
+// Level-two headings and explicit section breaks start sections outside code fences.
 export function parseArticle(source: string): ArticleSection[] {
   const sections: ArticleSection[] = [];
   let lines: string[] = [];
@@ -105,6 +105,10 @@ export function parseArticle(source: string): ArticleSection[] {
       };
       if (isMedia) mediaLines = [line];
       else lines.push(line);
+      continue;
+    }
+    if (line.trim() === "<!-- section -->") {
+      flush();
       continue;
     }
     if (/^ {0,3}##(?:\s|$)/.test(line)) flush();

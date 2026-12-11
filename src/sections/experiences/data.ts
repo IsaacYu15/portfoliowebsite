@@ -13,7 +13,7 @@ const data: readonly Experience[] = [
     company: "Sunnybrook Focused Ultrasound Lab",
     position: "Software Developer Intern",
     source: SunnyBrook,
-    shortPosition: "SWE",
+    shortPosition: "SDE",
     shortCompany: "Sunnybrook",
   },
   {

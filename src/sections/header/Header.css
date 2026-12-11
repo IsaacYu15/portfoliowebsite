@@ -55,7 +55,7 @@
   }
 
   .board-item[data-draggable="true"] :is(p, h1, li, figcaption, time, strong) {
-    cursor: text;
+    cursor: var(--cursor-text);
   }
 
   .board-item a,

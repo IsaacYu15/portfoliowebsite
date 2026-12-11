@@ -1,6 +1,6 @@
 import RaytracingMonkey from "../../assets/projects/animation/monkey.png";
-import ProceduralAnimation from "../../assets/projects/animation/procedural.png";
-import FlockingModel from "../../assets/projects/animation/flocking.png";
+import ProceduralAnimation from "../../assets/projects/animation/spider.png";
+import FlockingModel from "../../assets/projects/animation/fish.png";
 import StaticSite from "../../assets/projects/fullstack/hackthenorth-staticsite.png";
 import Splat from "../../assets/projects/games/splat.png";
 import Gestures from "../../assets/projects/games/gestureControlled.jpg";
@@ -51,21 +51,30 @@ const data: readonly Project[] = [
     source: [ProceduralAnimation],
     title: "Procedural Animation",
     slug: "procedural-animation",
-    type: "Project",
+    type: "Tool",
     duration: "Dec 2022 - Feb 2023",
     contributors: ["Isaac Yu"],
     desc: "Procedural Walking Animations for Spiders",
     link: "https://github.com/IsaacYu15/ProceduralWalkingAnimation",
+    tools: ["Unity", "C#"],
   },
   {
     source: [FlockingModel],
-    title: "Flocking Model",
+    title: "Craig Reynolds' Flocking Model",
     slug: "flocking-model",
-    type: "Project",
+    type: "Tool",
     duration: "Dec 2023 - Sep 2024",
     contributors: ["Isaac Yu"],
     desc: "Simulating Schools of Fish",
     link: "https://github.com/IsaacYu15/Boids-Flocking-Algorithm",
+    tools: ["Unity", "C#"],
+    links: [
+      {
+        label: "Demo",
+        href: "https://www.youtube.com/watch?v=hVDA2jKtwXM&list=PLNU3z4IRiDwNV2LOxBC6R3CmT7_a09eHN&index=2",
+        icon: "video",
+      },
+    ],
   },
   {
     source: [Gestures],
