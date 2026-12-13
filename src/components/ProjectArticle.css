@@ -304,14 +304,6 @@
   aspect-ratio: 1;
 }
 
-.project-detail[data-project-detail="raytracing"] .project-media--row .project-media__visual:has(> img[src$="-2x.png"]) {
-  aspect-ratio: auto;
-}
-
-.project-detail[data-project-detail="raytracing"] .project-media--row .project-media__visual > img[src$="-2x.png"] {
-  height: auto;
-}
-
 .project-detail[data-project-detail="procedural-animation"] .project-media--row .project-media__item:not(.project-media__item--wide) .project-media__visual {
   aspect-ratio: 1;
 }
