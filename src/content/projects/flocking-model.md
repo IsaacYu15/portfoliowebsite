@@ -22,7 +22,17 @@ In addition, I implemented a simple obstacle avoidance algorithm where each boid
       "src": "./project-media/flocking-model/boid-rules.png",
       "alt": "Diagram of flocking rules: collision avoidance, velocity matching, and flock centering",
       "fit": "contain"
-    },
+    }
+  ]
+}
+```
+
+<!-- section -->
+
+```project-media
+{
+  "layout": "full",
+  "images": [
     {
       "src": "./project-media/flocking-model/flocking-model.mp4",
       "alt": "Demo of simulated fish schooling and navigating around obstacles"

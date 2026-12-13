@@ -2,10 +2,13 @@ Over the school term, Spark (my friend!!) and I were obsessed with Balatro, so w
 
 ## Gesture controls
 
+I started by forking an open-source hand tracking project built on Python, OpenCV, and MediaPipe. We hung a webcam on the ceiling and tracked your index finger to move the cursor, and its distance to your thumb to turn pinches into clicks.
+
+Getting the clicks to register consistently was a bit of a challenge at first. As tracking landmarks on a finger can be jittery, I smoothed the result over a few frames. Moreover, projections look better in a dim room, but that also made it hard for the camera to track gestures. To fix this, we shined a light parallel to and just above the table's surface, lighting up your hand without washing out the game projected below it.
+
 ```project-media
 {
-  "layout": "split",
-  "side": "right",
+  "layout": "full",
   "images": [
     {
       "src": "./project-media/gesture-controlled-gaming/spark-click-2.mp4",
@@ -15,16 +18,13 @@ Over the school term, Spark (my friend!!) and I were obsessed with Balatro, so w
 }
 ```
 
-I started by forking an open-source hand tracking project built on Python, OpenCV, and MediaPipe. We hung a webcam on the ceiling and tracked your index finger to move the cursor, and its distance to your thumb to turn pinches into clicks.
-
-Getting the clicks to register consistently was a bit of a challenge at first. As tracking landmarks on a finger can be jittery, I smoothed the result over a few frames. Moreover, projections look better in a dim room, but that also made it hard for the camera to track gestures. To fix this, we shined a light parallel to and just above the table's surface, lighting up your hand without washing out the game projected below it.
-
 ## Lighting up the table
+
+The table itself came from one of Spark's previous projects, a DMX-controllable mahjong table lined with LED strips. We noticed that his lighting software (ENTTEC's ELM) had a web API for triggering lighting animations. So Spark designed a set of animations for clicking and different in-game events, and we triggered them on the table through this API. This let us fire a pulse animation every time the user clicked.
 
 ```project-media
 {
-  "layout": "split",
-  "side": "left",
+  "layout": "full",
   "images": [
     {
       "src": "./project-media/gesture-controlled-gaming/spark-click-1.mp4",
@@ -33,8 +33,6 @@ Getting the clicks to register consistently was a bit of a challenge at first. A
   ]
 }
 ```
-
-The table itself came from one of Spark's previous projects, a DMX-controllable mahjong table lined with LED strips. We noticed that his lighting software (ENTTEC's ELM) had a web API for triggering lighting animations. So Spark designed a set of animations for clicking and different in-game events, and we triggered them on the table through this API. This let us fire a pulse animation every time the user clicked.
 
 ## Connecting the table to Balatro
 

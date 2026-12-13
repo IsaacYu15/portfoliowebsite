@@ -1,3 +1,120 @@
+.project-inline-image {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+}
+
+.project-image-expand {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.project-image-expand:focus-visible {
+  outline: 3px solid #2454eb;
+  outline-offset: -3px;
+}
+
+.project-image-viewer {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 48px 24px;
+  border: 0;
+  background: transparent;
+  cursor: zoom-out;
+}
+
+.project-image-viewer[open] {
+  display: grid;
+  place-items: center;
+}
+
+.project-image-viewer::backdrop {
+  background: rgb(255 255 255 / 12%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.project-image-viewer[open],
+.project-image-viewer::backdrop {
+  animation: project-image-viewer-fade-in 180ms ease-out both;
+}
+
+.project-image-viewer[data-closing],
+.project-image-viewer[data-closing]::backdrop {
+  animation: project-image-viewer-fade-out 180ms ease-in both;
+}
+
+@keyframes project-image-viewer-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes project-image-viewer-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-image-viewer[open],
+  .project-image-viewer::backdrop {
+    animation: none;
+  }
+}
+
+.project-image-viewer > img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(100dvh - 96px);
+  object-fit: contain;
+  cursor: default;
+}
+
+.project-image-viewer__close {
+  position: absolute;
+  top: max(16px, env(safe-area-inset-top));
+  right: max(24px, env(safe-area-inset-right));
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--color-board-line);
+  border-radius: 8px;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 30px;
+  line-height: 1;
+  cursor: var(--cursor-arrow);
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease;
+}
+
+.project-image-viewer__close:hover {
+  border-color: var(--color-accent-blue);
+  background: var(--color-highlight-blue);
+  color: var(--color-accent-blue);
+}
+
+.project-image-viewer__close:focus-visible {
+  outline: 2px solid var(--color-accent-blue);
+  outline-offset: 4px;
+}
+
 .project-article-section + .project-article-section {
   margin-top: clamp(56px, 7vw, 104px);
 }
@@ -138,6 +255,28 @@
   object-fit: contain;
 }
 
+.project-detail[data-project-detail="hack-the-north"] .project-media--full .project-media__visual:has(> img),
+.project-detail[data-project-detail="hack-the-north"] .project-media--split .project-media__visual:has(> img) {
+  aspect-ratio: auto;
+}
+
+.project-detail[data-project-detail="hack-the-north"] .project-media--full .project-media__visual > img,
+.project-detail[data-project-detail="hack-the-north"] .project-media--split .project-media__visual > img {
+  height: auto;
+}
+
+.project-detail[data-project-detail="hack-the-north"] .project-media--split .project-media__visual:has(> img[src$="/team.jpeg"]) {
+  aspect-ratio: 3 / 1;
+}
+
+.project-detail[data-project-detail="hack-the-north"] .project-media--split .project-media__visual > img[src$="/team.jpeg"] {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 66.666667%;
+}
+
 /* Row: items side by side at the same height. Default items are portrait (3:4),
    "wide" items are 16:9; flex-grow matches each aspect ratio so heights line up. */
 .project-media--row {
@@ -159,6 +298,18 @@
 
 .project-media--row .project-media__item--wide .project-media__visual {
   aspect-ratio: 16 / 9;
+}
+
+.project-media.project-media--row .project-media__item--square .project-media__visual {
+  aspect-ratio: 1;
+}
+
+.project-detail[data-project-detail="raytracing"] .project-media--row .project-media__visual:has(> img[src$="-2x.png"]) {
+  aspect-ratio: auto;
+}
+
+.project-detail[data-project-detail="raytracing"] .project-media--row .project-media__visual > img[src$="-2x.png"] {
+  height: auto;
 }
 
 .project-detail[data-project-detail="procedural-animation"] .project-media--row .project-media__item:not(.project-media__item--wide) .project-media__visual {
@@ -240,6 +391,28 @@
 .project-media--grid .project-media__item--square {
   grid-column: span 4;
   grid-row: span 4;
+}
+
+.project-detail[data-project-detail="raytracing"] .project-article-section:first-child .project-media--grid {
+  width: 100%;
+  margin-inline: auto;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: min(235.5px, calc((100cqw - 12px) * 0.375));
+  gap: 12px;
+}
+
+.project-detail[data-project-detail="raytracing"] .project-article-section:first-child .project-media__item {
+  grid-column: auto;
+  grid-row: auto;
+}
+
+.project-detail[data-project-detail="raytracing"] .project-article-section:first-child .project-media__visual {
+  height: 100%;
+  aspect-ratio: auto;
+}
+
+.project-detail[data-project-detail="raytracing"] .project-article-section:first-child .project-media__visual > img {
+  object-fit: cover;
 }
 
 @media (max-width: 900px) {

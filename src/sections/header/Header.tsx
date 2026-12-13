@@ -14,24 +14,6 @@ const newestFirst = [...experiences].reverse();
 const experienceKey = ({ company, position }: (typeof experiences)[number]) =>
   `${company}-${position}`;
 
-const Goose = () => (
-  <svg viewBox="-48 -48 96 100" aria-hidden="true" focusable="false">
-    <path
-      className="board-sticker__outline"
-      d="M-34 14 L-26 8 C-18 0 -4 -2 6 0 C10 -10 12 -24 14 -32 C15 -38 20 -42 25 -40 C28 -39 30 -37 31 -35 L40 -33 L31 -30 C27 -28 24 -24 22 -16 C20 -6 22 2 26 8 C32 16 30 28 16 30 L-16 30 C-28 30 -34 24 -34 14 Z M-6 30 L-6 42 M8 30 L8 42"
-    />
-    <path
-      className="board-sticker__line"
-      d="M-34 14 L-26 8 C-18 0 -4 -2 6 0 C10 -10 12 -24 14 -32 C15 -38 20 -42 25 -40 C28 -39 30 -37 31 -35 L31 -30 C27 -28 24 -24 22 -16 C20 -6 22 2 26 8 C32 16 30 28 16 30 L-16 30 C-28 30 -34 24 -34 14 Z"
-    />
-    <path className="board-sticker__line" d="M-18 15 C-8 8 6 10 14 19" />
-    <path className="board-sticker__line" d="M19 -27 C21 -23 24 -23 26 -27" />
-    <path className="board-sticker__line" d="M-4 30 L-6 41 L-12 43 M-6 41 L-1 43 M8 30 L8 41 L2 43 M8 41 L13 43" />
-    <path d="M31 -35 L40 -33 L31 -30 Z" fill="#f3a43b" stroke="#232222" strokeWidth="2" strokeLinejoin="round" />
-    <circle cx="25" cy="-35" r="1.8" fill="#232222" />
-  </svg>
-);
-
 const Header = () => {
   const board = useRef<HTMLElement>(null);
   // The logo note shows the last hovered role (the latest role until you hover one).
@@ -97,9 +79,6 @@ const Header = () => {
             <p>Systems Design Engineering</p>
           </div>
           <p className="board-school__where">@ University of Waterloo</p>
-          <span className="board-school__goose">
-            <Goose />
-          </span>
         </BoardItem>
 
         <BoardItem className="board-note board-note--blue board-logo" x={1150} y={110} rotate={5}>
@@ -135,22 +114,6 @@ const Header = () => {
           </ul>
         </BoardItem>
 
-        <BoardItem className="board-sticker" x={862} y={176} rotate={14} ariaHidden>
-          <svg viewBox="-62 -42 124 84" focusable="false">
-            <path className="board-sticker__outline" d="M-50 0 C-50 -25 -30 -30 -15 -25 L15 -25 C30 -30 50 -25 50 0 C55 30 35 40 25 25 L-25 25 C-35 40 -55 30 -50 0Z" />
-            <path className="board-sticker__line" d="M-50 0 C-50 -25 -30 -30 -15 -25 L15 -25 C30 -30 50 -25 50 0 C55 30 35 40 25 25 L-25 25 C-35 40 -55 30 -50 0Z" />
-            <path className="board-sticker__line" d="M-30 -2 H-16 M-23 -9 V5" />
-            <circle cx="20" cy="-6" r="3.5" fill="#2454eb" />
-            <circle cx="30" cy="3" r="3.5" fill="#ff4f9a" />
-          </svg>
-        </BoardItem>
-
-        <BoardItem className="board-sticker board-sticker--cube" x={470} y={716} rotate={-8} ariaHidden>
-          <svg viewBox="-44 -46 88 98" focusable="false">
-            <path className="board-sticker__outline" d="M0 -34 L32 -16 L32 22 L0 40 L-32 22 L-32 -16 Z" />
-            <path className="board-sticker__line" d="M0 -34 L32 -16 L32 22 L0 40 L-32 22 L-32 -16 Z M-32 -16 L0 2 L32 -16 M0 2 V40" />
-          </svg>
-        </BoardItem>
       </div>
     </header>
   );

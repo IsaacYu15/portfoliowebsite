@@ -1,4 +1,5 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import Markdown from "react-markdown";
 import { parseArticle, type ProjectImage, type ProjectMediaConfig } from "./projectArticleContent";
 import "./ProjectArticle.css";
@@ -11,7 +12,64 @@ const isVideo = (src?: string) => /\.(?:mp4|webm)(?:[?#].*)?$/i.test(src || "");
 const prefersReducedMotion = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-function ImageVisual({ image }: { image: ProjectImage }) {
+type ExpandedImage = { src: string; alt: string };
+type ExpandImage = (image: ExpandedImage) => void;
+
+function ImageViewer({ image, onClose }: { image: ExpandedImage; onClose: () => void }) {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const triggerRef = useRef(document.activeElement instanceof HTMLElement ? document.activeElement : null);
+  const [closing, setClosing] = useState(false);
+
+  const requestClose = () => {
+    if (prefersReducedMotion()) onClose();
+    else setClosing(true);
+  };
+
+  useEffect(() => {
+    if (!closing) return;
+    const timer = window.setTimeout(onClose, 180);
+    return () => window.clearTimeout(timer);
+  }, [closing, onClose]);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    dialog.showModal();
+    return () => {
+      dialog.close();
+      document.body.style.overflow = previousOverflow;
+      triggerRef.current?.focus({ preventScroll: true });
+    };
+  }, []);
+
+  return createPortal(
+    <dialog
+      ref={dialogRef}
+      className="project-image-viewer"
+      data-closing={closing || undefined}
+      aria-label={image.alt || "Image preview"}
+      aria-description="Use the close button, click outside the image, or press Escape to close."
+      onCancel={(event) => { event.preventDefault(); requestClose(); }}
+      onClick={(event) => { if (event.target === event.currentTarget) requestClose(); }}
+    >
+      <button
+        type="button"
+        className="project-image-viewer__close"
+        aria-label="Close image preview"
+        autoFocus
+        onClick={requestClose}
+      >
+        <span aria-hidden="true">×</span>
+      </button>
+      <img src={image.src} alt={image.alt} />
+    </dialog>,
+    document.body,
+  );
+}
+
+function ImageVisual({ image, onExpand }: { image: ProjectImage; onExpand: ExpandImage }) {
   const [failed, setFailed] = useState(false);
   if (image.src && !failed && isVideo(image.src)) {
     const still = prefersReducedMotion();
@@ -51,19 +109,28 @@ function ImageVisual({ image }: { image: ProjectImage }) {
     );
   }
   return (
-    <img
-      src={imageUrl(image.src)}
-      alt={image.alt}
-      loading="lazy"
-      decoding="async"
-      onLoad={(event) => { event.currentTarget.dataset.loaded = "true"; }}
-      onError={() => setFailed(true)}
-    />
+    <>
+      <img
+        src={imageUrl(image.src)}
+        alt={image.alt}
+        loading="lazy"
+        decoding="async"
+        onLoad={(event) => { event.currentTarget.dataset.loaded = "true"; }}
+        onError={() => setFailed(true)}
+      />
+      <button
+        type="button"
+        className="project-image-expand"
+        aria-label={`Enlarge image: ${image.alt || "Project image"}`}
+        onClick={() => onExpand({ src: imageUrl(image.src!), alt: image.alt })}
+      />
+    </>
   );
 }
 
-function MediaLayout({ config }: {
+function MediaLayout({ config, onExpand }: {
   config: ProjectMediaConfig;
+  onExpand: ExpandImage;
 }) {
   return (
     <div className={`project-media project-media--${config.layout}`}>
@@ -74,7 +141,7 @@ function MediaLayout({ config }: {
           key={`${image.src || image.alt}-${index}`}
         >
           <div className="project-media__visual">
-            <ImageVisual key={image.src || image.alt} image={image} />
+            <ImageVisual key={image.src || image.alt} image={image} onExpand={onExpand} />
           </div>
         </figure>
       ))}
@@ -82,7 +149,7 @@ function MediaLayout({ config }: {
   );
 }
 
-function ArticleText({ source }: { source: string }) {
+function ArticleText({ source, onExpand }: { source: string; onExpand: ExpandImage }) {
 
   return (
     <div className="project-article-section__text">
@@ -100,15 +167,25 @@ function ArticleText({ source }: { source: string }) {
             </a>
           ),
           img: ({ src, alt, title }) => (
-            <img
-              src={src ? imageUrl(src) : undefined}
-              alt={alt || ""}
-              title={title}
-              loading="lazy"
-              decoding="async"
-              onLoad={(event) => { event.currentTarget.dataset.loaded = "true"; }}
-              onError={(event) => { event.currentTarget.dataset.loaded = "true"; }}
-            />
+            <span className="project-inline-image">
+              <img
+                src={src ? imageUrl(src) : undefined}
+                alt={alt || ""}
+                title={title}
+                loading="lazy"
+                decoding="async"
+                onLoad={(event) => { event.currentTarget.dataset.loaded = "true"; }}
+                onError={(event) => { event.currentTarget.dataset.loaded = "true"; }}
+              />
+              {src && (
+                <button
+                  type="button"
+                  className="project-image-expand"
+                  aria-label={`Enlarge image: ${alt || "Project image"}`}
+                  onClick={() => onExpand({ src: imageUrl(src), alt: alt || "" })}
+                />
+              )}
+            </span>
           ),
         }}
       >
@@ -120,6 +197,9 @@ function ArticleText({ source }: { source: string }) {
 
 export default function ProjectArticle({ source }: { source: string }) {
   const sections = useMemo(() => parseArticle(source), [source]);
+  const [expandedImage, setExpandedImage] = useState<ExpandedImage | null>(null);
+
+  useEffect(() => { setExpandedImage(null); }, [source]);
 
   return (
     <>
@@ -135,17 +215,20 @@ export default function ProjectArticle({ source }: { source: string }) {
           >
             {split ? (
               <>
-                <ArticleText source={section.content} />
-                <MediaLayout config={split} />
+                <ArticleText source={section.content} onExpand={setExpandedImage} />
+                <MediaLayout config={split} onExpand={setExpandedImage} />
               </>
             ) : section.blocks.map((block, blockIndex) => (
               block.type === "text"
-                ? <ArticleText key={blockIndex} source={block.content} />
-                : <MediaLayout key={blockIndex} config={block.config} />
+                ? <ArticleText key={blockIndex} source={block.content} onExpand={setExpandedImage} />
+                : <MediaLayout key={blockIndex} config={block.config} onExpand={setExpandedImage} />
             ))}
           </section>
         );
       })}
+      {expandedImage && (
+        <ImageViewer image={expandedImage} onClose={() => setExpandedImage(null)} />
+      )}
     </>
   );
 }

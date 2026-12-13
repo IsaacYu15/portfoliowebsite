@@ -34,7 +34,7 @@ By following these rules, each leg independently makes its own decisions, but co
 
 ```project-media
 {
-  "layout": "row",
+  "layout": "full",
   "images": [
     {
       "src": "./project-media/procedural-animation/walking-terrain.mp4",

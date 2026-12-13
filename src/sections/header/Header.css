@@ -158,23 +158,6 @@ html[data-board-dragging="true"] * {
   min-height: 190px;
 }
 
-.board-school__goose {
-  position: absolute;
-  right: -22px;
-  bottom: -26px;
-  width: 96px;
-  rotate: 10deg;
-  pointer-events: none;
-}
-
-.board-school__goose svg {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-  filter: drop-shadow(0 3px 4px rgb(43 38 32 / 14%));
-}
-
 .board-school__program {
   display: grid;
   grid-template-columns: 44px minmax(0, 1fr);
@@ -324,36 +307,6 @@ html[data-board-dragging="true"] * {
   color: var(--color-accent-blue);
 }
 
-/* ---------- Stickers ---------- */
-
-.board-sticker svg {
-  display: block;
-  width: 124px;
-  height: 84px;
-  overflow: visible;
-  filter: drop-shadow(0 3px 4px rgb(43 38 32 / 14%));
-}
-
-.board-sticker--cube svg {
-  width: 88px;
-  height: 98px;
-}
-
-.board-sticker__outline {
-  fill: white;
-  stroke: white;
-  stroke-linejoin: round;
-  stroke-width: 14;
-}
-
-.board-sticker__line {
-  fill: none;
-  stroke: var(--color-ink);
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 2.5;
-}
-
 /* ---------- Stacked layout (tablet & phone) ---------- */
 
 @media (max-width: 960px) {
@@ -373,10 +326,6 @@ html[data-board-dragging="true"] * {
     align-items: center;
     gap: 28px;
     transform: none;
-  }
-
-  .board-sticker {
-    display: none;
   }
 
   .board-item {
@@ -418,10 +367,6 @@ html[data-board-dragging="true"] * {
     width: 100%;
     height: auto;
     aspect-ratio: 4 / 5;
-  }
-
-  .board-school__goose {
-    right: -8px;
   }
 
   .board-work {
