@@ -207,9 +207,7 @@ try {
     { text: "Figma Version 1", image: "V1.png" },
     { text: "Figma Version 3", image: "V3.png" },
   ]);
-  assert.deepEqual(await evaluate("[...document.querySelectorAll('.project-media--row .project-media__label')].map(label => label.textContent)"), [
-    "Annoyance", "Disbelief",
-  ]);
+  assert.equal(await evaluate("document.querySelectorAll('.project-media--row .project-media__label').length"), 0);
   assert.ok(await evaluate("[...document.querySelectorAll('.project-media__label')].every(label => { const style = getComputedStyle(label); return style.bottom === '12px' && style.left === '12px' && style.color === 'rgb(255, 255, 255)' && style.borderRadius === '8px' && style.pointerEvents === 'none'; })"), "Version badges sit bottom-left without blocking image expansion");
   await waitFor("[...document.querySelectorAll('.project-media--grid img')].every(img => img.naturalWidth > 0)");
   assert.deepEqual(await evaluate("[...document.querySelectorAll('.project-media--grid img')].map(img => getComputedStyle(img).objectFit)"), [

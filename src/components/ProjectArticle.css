@@ -233,6 +233,7 @@
   bottom: 12px;
   left: 12px;
   z-index: 2;
+  max-width: calc(100% - 24px);
   padding: 4px 10px;
   border-radius: 8px;
   background: var(--color-cursor-pink);

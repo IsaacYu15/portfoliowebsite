@@ -36,9 +36,7 @@ The table itself came from one of Spark's previous projects, a DMX-controllable 
 
 ## Connecting the table to Balatro
 
-We also wanted to play different animations based on in-game events. To retrieve this data, we used [SMODS (Steamodded)](https://github.com/Steamodded/smods), the open-source modding framework for Balatro, and added a custom legendary Joker named Derek!
-
-Derek listens for in-game events like entering the shop, opening a booster pack, and scoring a hand. When these events occur, Derek adds a lighting event into the game's animation queue. As your score climbs higher and higher, we also had Derek cheer you on with "OK!", "NICE!", "WOAH!", "BIGG!", "HUGE!", and finally "WOOOOW!!!".
+We also wanted to play different animations based on in-game events. To retrieve this data, we used [SMODS (Steamodded)](https://github.com/Steamodded/smods), the open-source modding framework for Balatro, and added a custom legendary Joker named Derek! Derek listens for in-game events like entering the shop, opening a booster pack, and scoring a hand. When these events occur, Derek adds a lighting event into the game's animation queue. As your score climbs higher and higher, we also had Derek cheer you on with "OK!", "NICE!", "WOAH!", "BIGG!", "HUGE!", and finally "WOOOOW!!!".
 
 ```project-media
 {
@@ -60,7 +58,7 @@ Derek listens for in-game events like entering the shop, opening a booster pack,
 
 ## Demo day
 
-We demoed the table at Socratica's end-of-term event to ~100 people. It was super fun watching people play!
+We demoed the table at Socratica's end-of-term event to ~100 people, and it was super fun watching people play!
 
 ```project-media
 {

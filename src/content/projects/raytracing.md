@@ -1,6 +1,4 @@
-As someone who learned programming by making video games, I’ve always been fascinated by how things are actually rendered. I started with *[Ray Tracing in One Weekend](https://raytracing.github.io/books/RayTracingInOneWeekend.html)* to build a basic raytracer in C++, but ended up going down a rabbit hole exploring ray–triangle intersections, matrix transformations, and multithreaded rendering.
-
-For the sake of simplicity, I’ll give a high-level overview of a raytracer, but if you like math or graphics, you should check out my [notes](https://hungry-tray-2e2.notion.site/RAYTRACING-FROM-SCRATCH-4053ea725f994ca787ef0a7a890eeb55)!
+As someone who learned programming by making video games, I’ve always been fascinated by how things are actually rendered. I started with *[Ray Tracing in One Weekend](https://raytracing.github.io/books/RayTracingInOneWeekend.html)* to build a basic raytracer in C++, but ended up going down a rabbit hole exploring ray–triangle intersections, matrix transformations, and multithreaded rendering. For the sake of simplicity, I’ll give a high-level overview of a raytracer, but if you like math or graphics, you should check out my [notes](https://hungry-tray-2e2.notion.site/RAYTRACING-FROM-SCRATCH-4053ea725f994ca787ef0a7a890eeb55)!
 
 ```project-media
 {
@@ -84,7 +82,7 @@ At its core, the raytracer works by sending rays from the camera through pixels 
 
 ## Rendering triangles
 
-To determine whether a ray intersects a triangle, I used the Möller–Trumbore intersection algorithm. It solves for the parameter along the ray and two barycentric coordinates, `u` and `v`. The intersection lies inside the triangle when `u >= 0`, `v >= 0`, and `u + v <= 1`. Equivalently, the point is a weighted combination of the triangle’s three vertices, with non-negative weights that add up to one. Once I was able to render a single triangle, I could render a cube and then triangulated meshes from `.obj` files exported from Blender. This was super exciting because it meant we could now render anything!
+To determine whether a ray intersects a triangle, I used the Möller–Trumbore intersection algorithm. It solves for the parameter along the ray and two barycentric coordinates, `u` and `v`. The intersection lies inside the triangle when `u >= 0`, `v >= 0`, and `u + v <= 1`. Equivalently, the point is a weighted combination of the triangle’s three vertices, with non-negative weights that add up to one. Once I was able to render a single triangle, I could render a cube and then triangulated meshes from `.obj` files exported from Blender. This was super exciting because it meant we could now render anything, including the classic Blender monkey!
 
 ```project-media
 {
@@ -137,14 +135,13 @@ From there, I introduced a transformation system by applying matrix operations t
 
 I also experimented with an extensible, object-oriented lighting system supporting emissive materials, point lights, and spotlights. For point lights and spotlights, I explored inverse-square attenuation, spotlight falloff, and checks for objects blocking the path to a light. Taking inspiration from anti-aliasing, I randomly offset the light’s position for each sample to approximate a larger light source and soften the shadows. It produced some beautiful results, and I love how the highlights, midtones, shadows, and reflected light bring out each sphere’s shape.
 
-The image below demonstrates, from left to right, the effects of a white emissive material, a blue spotlight, and a pink spotlight.
-
 ```project-media
 {
   "layout": "full",
   "images": [
     {
       "src": "./project-media/raytracing/lighting-showcase.png",
+      "label": "Light sources from left to right: white emissive material, blue spotlight, pink spotlight",
       "alt": "Four coloured spheres illuminated by a white emissive panel and coloured lights",
       "caption": "Experiments with emissive surfaces, point lights, and spotlights."
     }
@@ -156,9 +153,9 @@ The image below demonstrates, from left to right, the effects of a white emissiv
 
 Since each pixel’s colour can be calculated independently, I split rendering across multiple threads. Each worker writes to a separate set of pixels in a shared image buffer, which is passed to the ImGui interface once all workers finish. To compare performance, I rendered the scene shown here at 1,200 pixels wide and 25 samples per pixel:
 
-- 1 thread: ~**10.38 seconds**.
-- 12 threads where each worker takes a contiguous chunk of the image: ~**3.12 seconds**.
-- 12 threads where each worker takes alternating rows (e.g., worker `i` renders rows `i`, `i + 12`, `i + 24`, and so on): ~**2.81 seconds**.
+- 1 thread: ~**10.38s**
+- 12 threads where each worker takes a contiguous chunk of the image: ~**3.12s**
+- 12 threads where each worker takes alternating rows (e.g., worker `i` renders rows `i`, `i + 12`, `i + 24`, and so on): ~**2.81s**
 
 ```project-media
 {
@@ -174,6 +171,3 @@ Since each pixel’s colour can be calculated independently, I split rendering a
 ```
 
 Assigning alternating rows was more efficient because it spread the expensive parts of this scene across workers (imagine being the one unlucky worker forced to render all four spheres by yourself!). This made rendering ~**3.7× faster** than the single-threaded version. It’s also a neat reminder that adding threads alone isn’t enough — how you distribute the work matters too!
-
-## Keep exploring
-I hope you found that as interesting as I did! If you’re interested in the full derivations and my handwritten math notes, check out my [learning notes](https://hungry-tray-2e2.notion.site/RAYTRACING-FROM-SCRATCH-4053ea725f994ca787ef0a7a890eeb55).

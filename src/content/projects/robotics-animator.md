@@ -117,13 +117,11 @@ Easing curves are essential for giving animations character! To add easing curve
   "images": [
     {
       "src": "./project-media/robotics-animator/annoyance.mp4",
-      "label": "Annoyance",
       "alt": "Animatronic eyes expressing annoyance",
       "size": "wide"
     },
     {
       "src": "./project-media/robotics-animator/disbelief.mp4",
-      "label": "Disbelief",
       "alt": "Animatronic eyes expressing disbelief",
       "size": "wide"
     }
