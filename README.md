@@ -22,10 +22,26 @@ Open the local URL printed by Vite (normally http://localhost:5173).
 - `npm run deploy` builds and publishes `build/` to the `gh-pages` branch.
   Deployment requires push access to the repository and GitHub Pages configured
   to serve that branch.
+- `npm run media:prepare` preserves original image bytes and native resolution.
+  Videos use stream-copy remuxing for fast-start playback: no resizing, lossy
+  re-encoding, frame-rate changes, or audio removal. Posters use full-resolution
+  lossless WebP. Preparation runs automatically before development and
+  typechecking/builds, reusing content-hashed cached results.
+- Generated files live in `public/optimized-media/` and `src/generated/`.
+  Both directories are ignored by Git and recreated on a clean build. Keep the
+  originals: both article thumbnails and the image viewer serve source-quality
+  images, even on smaller screens. Old generated lossy derivatives are pruned;
+  source originals are never modified.
+- `npm run test:media` verifies original image bytes, unchanged video/audio
+  stream hashes, lossless poster pixels, deferred video loading, and modal
+  blur/scroll stability in headless Chrome.
+  Set `BROWSER_PATH` if Chrome is not installed in a standard location.
+- Pushing `master` does not run the `gh-pages` publishing command. Local fixes
+  reach the live Pages site only after a new deployment.
 
 Asset URLs are relative, allowing the production build to be served from either
-a domain root or a GitHub Pages repository subdirectory. No test framework or
-test cases are included.
+a domain root or a GitHub Pages repository subdirectory. Media regression tests
+use Node's built-in assertions and an isolated browser, without a test framework.
 
 ## Editing the portfolio
 
@@ -46,6 +62,8 @@ test cases are included.
   The grey line above it is the start year from `duration` plus the optional
   `type` (e.g. `2025 – Hack the North`). The full `duration` still appears on
   the project page.
+  Cover sources use repository-relative `src/assets/projects/...` keys resolved
+  by `src/media.ts` through the generated manifest.
 - `src/sections/contact/links.ts`: email and social links shown in the footer.
 - `src/types.ts`: shared experience and project models.
 - `src/styles.css`: local fonts (including the handwritten Caveat), Tailwind
@@ -76,7 +94,11 @@ Normal card clicks stay in the same tab; modified clicks still work as links.
   `![Description](./project-media/render.jpg)`. Local image paths are resolved
   against Vite's base URL so repository-subdirectory deployments work.
 - In a `project-media` block, an `.mp4`/`.webm` `src` plays as a muted, looping
-  video (with controls instead of autoplay for reduced motion), and
+  video. Sources and posters attach near the viewport, and off-screen videos
+  pause. Reduced-motion and data-saving preferences use controls instead of
+  autoplay. Keep original media paths in articles; full-quality sources and
+  fast-start video copies are selected automatically. Large downloads are an
+  intentional tradeoff for retaining the highest available source quality.
   `"fit": "contain"` shows a small image or sprite whole instead of cropping it.
   `"layout": "row"` places items side by side at equal height (portrait by
   default, 16:9 with `"size": "wide"`), stacking on phones.
@@ -96,3 +118,6 @@ small staggered upward fade, disabled for reduced motion. Article images fade in
 when loaded.
 Same-page section links do not fade the page, and the pinned navbar stays
 separate from page transitions. Browser Back/Forward still restores scroll position.
+The article image viewer preserves scrollbar space and scroll position, and
+shows full-resolution originals over a blurred backdrop. Close with the
+top-right button, Escape, or a click outside the image.

@@ -1,12 +1,9 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import Markdown from "react-markdown";
 import { parseArticle, type ProjectImage, type ProjectMediaConfig } from "./projectArticleContent";
+import { imageProps, mediaUrl, videoProps } from "../media";
 import "./ProjectArticle.css";
-
-const imageUrl = (src: string) => /^(?:[a-z]+:|\/\/|\/)/i.test(src)
-  ? src
-  : `${import.meta.env.BASE_URL}${src.replace(/^\.\//, "")}`;
 
 const isVideo = (src?: string) => /\.(?:mp4|webm)(?:[?#].*)?$/i.test(src || "");
 const prefersReducedMotion = () =>
@@ -18,6 +15,7 @@ type ExpandImage = (image: ExpandedImage) => void;
 function ImageViewer({ image, onClose }: { image: ExpandedImage; onClose: () => void }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const triggerRef = useRef(document.activeElement instanceof HTMLElement ? document.activeElement : null);
+  const scrollRef = useRef({ x: window.scrollX, y: window.scrollY, href: window.location.href });
   const [closing, setClosing] = useState(false);
 
   const requestClose = () => {
@@ -31,16 +29,30 @@ function ImageViewer({ image, onClose }: { image: ExpandedImage; onClose: () => 
     return () => window.clearTimeout(timer);
   }, [closing, onClose]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
+    const root = document.documentElement;
     const previousOverflow = document.body.style.overflow;
+    const previousPadding = document.body.style.paddingRight;
+    const gutter = window.innerWidth - root.clientWidth;
+    if (!CSS.supports("scrollbar-gutter: stable") && gutter > 0) {
+      document.body.style.paddingRight = `${parseFloat(getComputedStyle(document.body).paddingRight) + gutter}px`;
+    }
     document.body.style.overflow = "hidden";
     dialog.showModal();
+    dialog.querySelector<HTMLButtonElement>("button")?.focus({ preventScroll: true });
     return () => {
+      const previousScrollBehavior = root.style.scrollBehavior;
+      root.style.scrollBehavior = "auto";
       dialog.close();
       document.body.style.overflow = previousOverflow;
-      triggerRef.current?.focus({ preventScroll: true });
+      document.body.style.paddingRight = previousPadding;
+      if (triggerRef.current?.isConnected) triggerRef.current.focus({ preventScroll: true });
+      if (scrollRef.current.href === window.location.href) {
+        window.scrollTo({ left: scrollRef.current.x, top: scrollRef.current.y, behavior: "instant" });
+      }
+      root.style.scrollBehavior = previousScrollBehavior;
     };
   }, []);
 
@@ -58,7 +70,6 @@ function ImageViewer({ image, onClose }: { image: ExpandedImage; onClose: () => 
         type="button"
         className="project-image-viewer__close"
         aria-label="Close image preview"
-        autoFocus
         onClick={requestClose}
       >
         <span aria-hidden="true">×</span>
@@ -69,24 +80,94 @@ function ImageViewer({ image, onClose }: { image: ExpandedImage; onClose: () => 
   );
 }
 
-function ImageVisual({ image, onExpand }: { image: ProjectImage; onExpand: ExpandImage }) {
+function DeferredVideo({ src, alt, onError }: {
+  src: string;
+  alt: string;
+  onError: () => void;
+}) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [nearby, setNearby] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const [blocked, setBlocked] = useState(false);
+  const [manual, setManual] = useState(() => prefersReducedMotion() ||
+    (typeof navigator !== "undefined" &&
+      !!(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData));
+  const media = videoProps(src);
+
+  useEffect(() => {
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setManual(query.matches ||
+      !!(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData);
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (!("IntersectionObserver" in window)) {
+      setNearby(true);
+      setVisible(true);
+      return;
+    }
+    const loader = new IntersectionObserver(([entry]) => {
+      if (entry?.isIntersecting) {
+        setNearby(true);
+        loader.disconnect();
+      }
+    }, { rootMargin: "300px" });
+    const playback = new IntersectionObserver(([entry]) => {
+      setVisible(!!entry?.isIntersecting);
+    });
+    loader.observe(video);
+    playback.observe(video);
+    return () => { loader.disconnect(); playback.disconnect(); };
+  }, []);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    const update = () => {
+      if (nearby && visible && !manual && !document.hidden) {
+        void video.play().catch((error: DOMException) => {
+          if (error.name === "NotAllowedError") setBlocked(true);
+        });
+      } else video.pause();
+    };
+    update();
+    document.addEventListener("visibilitychange", update);
+    return () => {
+      document.removeEventListener("visibilitychange", update);
+      video.pause();
+    };
+  }, [nearby, visible, manual]);
+
+  return (
+    <video
+      ref={videoRef}
+      src={nearby ? media.src : undefined}
+      poster={nearby ? media.poster : undefined}
+      data-media-src={src}
+      title="Demo"
+      aria-label={alt}
+      muted
+      loop
+      playsInline
+      autoPlay={!manual && visible}
+      controls={manual || blocked}
+      preload={nearby ? "metadata" : "none"}
+      onError={onError}
+    />
+  );
+}
+
+function ImageVisual({ image, onExpand }: {
+  image: ProjectImage;
+  onExpand: ExpandImage;
+}) {
   const [failed, setFailed] = useState(false);
   if (image.src && !failed && isVideo(image.src)) {
-    const still = prefersReducedMotion();
-    return (
-      <video
-        src={imageUrl(image.src)}
-        title="Demo"
-        aria-label={image.alt}
-        muted
-        loop
-        playsInline
-        autoPlay={!still}
-        controls={still}
-        preload="metadata"
-        onError={() => setFailed(true)}
-      />
-    );
+    return <DeferredVideo src={image.src} alt={image.alt} onError={() => setFailed(true)} />;
   }
   if (!image.src || failed) {
     return (
@@ -111,7 +192,8 @@ function ImageVisual({ image, onExpand }: { image: ProjectImage; onExpand: Expan
   return (
     <>
       <img
-        src={imageUrl(image.src)}
+        {...imageProps(image.src)}
+        data-media-src={image.src}
         alt={image.alt}
         loading="lazy"
         decoding="async"
@@ -122,7 +204,7 @@ function ImageVisual({ image, onExpand }: { image: ProjectImage; onExpand: Expan
         type="button"
         className="project-image-expand"
         aria-label={`Enlarge image: ${image.alt || "Project image"}`}
-        onClick={() => onExpand({ src: imageUrl(image.src!), alt: image.alt })}
+        onClick={() => onExpand({ src: mediaUrl(image.src!), alt: image.alt })}
       />
     </>
   );
@@ -142,6 +224,7 @@ function MediaLayout({ config, onExpand }: {
         >
           <div className="project-media__visual">
             <ImageVisual key={image.src || image.alt} image={image} onExpand={onExpand} />
+            {image.label && <span className="project-media__label">{image.label}</span>}
           </div>
         </figure>
       ))}
@@ -169,7 +252,7 @@ function ArticleText({ source, onExpand }: { source: string; onExpand: ExpandIma
           img: ({ src, alt, title }) => (
             <span className="project-inline-image">
               <img
-                src={src ? imageUrl(src) : undefined}
+                {...imageProps(src)}
                 alt={alt || ""}
                 title={title}
                 loading="lazy"
@@ -182,7 +265,7 @@ function ArticleText({ source, onExpand }: { source: string; onExpand: ExpandIma
                   type="button"
                   className="project-image-expand"
                   aria-label={`Enlarge image: ${alt || "Project image"}`}
-                  onClick={() => onExpand({ src: imageUrl(src), alt: alt || "" })}
+                  onClick={() => onExpand({ src: mediaUrl(src), alt: alt || "" })}
                 />
               )}
             </span>

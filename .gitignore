@@ -10,6 +10,8 @@
 
 # production
 /build
+/public/optimized-media
+/src/generated
 
 # misc
 .DS_Store

@@ -1,11 +1,12 @@
-import RaytracingMonkey from "../../assets/projects/animation/monkey.png";
-import ProceduralAnimation from "../../assets/projects/animation/spider.png";
-import FlockingModel from "../../assets/projects/animation/fish.png";
-import StaticSite from "../../assets/projects/fullstack/hackthenorth-staticsite.png";
-import Splat from "../../assets/projects/games/splat.png";
-import Gestures from "../../assets/projects/games/gestureControlled.jpg";
-import RoboticsAnimator from "../../assets/projects/fullstack/animator.png";
 import type { Project } from "../../types";
+
+const RaytracingMonkey = "src/assets/projects/animation/monkey.png";
+const ProceduralAnimation = "src/assets/projects/animation/spider.png";
+const FlockingModel = "src/assets/projects/animation/fish.png";
+const StaticSite = "src/assets/projects/fullstack/hackthenorth-staticsite.png";
+const Splat = "src/assets/projects/games/splat.png";
+const Gestures = "src/assets/projects/games/gestureControlled.jpg";
+const RoboticsAnimator = "./project-media/robotics-animator/robot.png";
 
 const data: readonly Project[] = [
   {
@@ -17,6 +18,10 @@ const data: readonly Project[] = [
     contributors: ["Isaac Yu"],
     desc: "Designing an Animator for Robots",
     link: "https://github.com/IsaacYu15/RoboticsAnimator",
+    tools: ["TypeScript", "React", "Next.js", "Node.js", "Three.js", "Go", "Docker", "PostgreSQL", "Arduino"],
+    links: [
+      { label: "Demo", href: "https://www.youtube.com/watch?v=HW6DJN8scOM", icon: "video" },
+    ],
   },
   {
     source: [StaticSite],

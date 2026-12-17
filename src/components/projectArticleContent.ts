@@ -5,6 +5,7 @@ export interface ProjectImage {
   src?: string;
   alt: string;
   caption?: string;
+  label?: string;
   size?: "wide" | "tall" | "small" | "square";
   /** "contain" shows the whole image (e.g. small sprites) instead of cropping. */
   fit?: "contain";
@@ -38,6 +39,7 @@ function parseMedia(source: string): ProjectMediaConfig | undefined {
       return typeof item.alt === "string"
         && (item.src === undefined || typeof item.src === "string")
         && (item.caption === undefined || typeof item.caption === "string")
+        && (item.label === undefined || typeof item.label === "string")
         && (item.size === undefined || ["wide", "tall", "small", "square"].includes(String(item.size)))
         && (item.fit === undefined || item.fit === "contain");
     })) return;

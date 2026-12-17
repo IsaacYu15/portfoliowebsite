@@ -68,6 +68,7 @@
     background-position: 12px 12px;
     scroll-padding-top: 96px;
     scroll-behavior: smooth;
+    scrollbar-gutter: stable;
   }
 
   body {

@@ -43,18 +43,52 @@
 
 .project-image-viewer::backdrop {
   background: rgb(255 255 255 / 12%);
-  backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
 }
 
-.project-image-viewer[open],
-.project-image-viewer::backdrop {
+.project-image-viewer[open] > img,
+.project-image-viewer[open] > button {
   animation: project-image-viewer-fade-in 180ms ease-out both;
 }
 
-.project-image-viewer[data-closing],
-.project-image-viewer[data-closing]::backdrop {
+.project-image-viewer[data-closing] > img,
+.project-image-viewer[data-closing] > button {
   animation: project-image-viewer-fade-out 180ms ease-in both;
+}
+
+.project-image-viewer::backdrop {
+  animation: project-image-viewer-blur-in 180ms ease-out both;
+}
+
+.project-image-viewer[data-closing]::backdrop {
+  animation: project-image-viewer-blur-out 180ms ease-in both;
+}
+
+@keyframes project-image-viewer-blur-in {
+  from {
+    background: rgb(255 255 255 / 0%);
+    -webkit-backdrop-filter: blur(0);
+    backdrop-filter: blur(0);
+  }
+  to {
+    background: rgb(255 255 255 / 12%);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+}
+
+@keyframes project-image-viewer-blur-out {
+  from {
+    background: rgb(255 255 255 / 12%);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+  }
+  to {
+    background: rgb(255 255 255 / 0%);
+    -webkit-backdrop-filter: blur(0);
+    backdrop-filter: blur(0);
+  }
 }
 
 @keyframes project-image-viewer-fade-in {
@@ -68,7 +102,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .project-image-viewer[open],
+  .project-image-viewer[open] > img,
+  .project-image-viewer[open] > button,
   .project-image-viewer::backdrop {
     animation: none;
   }
@@ -193,6 +228,23 @@
   color: #52796f;
 }
 
+.project-media__label {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  z-index: 2;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--color-cursor-pink);
+  box-shadow: 0 3px 8px rgb(43 38 32 / 18%);
+  color: white;
+  font-family: "RedHatDisplay", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 18px;
+  pointer-events: none;
+}
+
 .project-media__item:nth-child(3n + 2) .project-media__visual {
   background: #e2ebff;
   color: #2454eb;
@@ -265,11 +317,11 @@
   height: auto;
 }
 
-.project-detail[data-project-detail="hack-the-north"] .project-media--split .project-media__visual:has(> img[src$="/team.jpeg"]) {
+.project-detail[data-project-detail="hack-the-north"] .project-media--split .project-media__visual:has(> img[data-media-src$="/team.jpeg"]) {
   aspect-ratio: 3 / 1;
 }
 
-.project-detail[data-project-detail="hack-the-north"] .project-media--split .project-media__visual > img[src$="/team.jpeg"] {
+.project-detail[data-project-detail="hack-the-north"] .project-media--split .project-media__visual > img[data-media-src$="/team.jpeg"] {
   position: absolute;
   inset: 0;
   height: 100%;
@@ -317,7 +369,7 @@
   justify-self: center;
 }
 
-.project-detail[data-project-detail="procedural-animation"] video[src$="/walking-terrain.mp4"] {
+.project-detail[data-project-detail="procedural-animation"] video[data-media-src$="/walking-terrain.mp4"] {
   transform: scale(1.12);
 }
 
@@ -407,6 +459,41 @@
   object-fit: cover;
 }
 
+.project-detail[data-project-detail="robotics-animator"] .project-media--split .project-media__visual:has(> img[data-media-src$="/architecture.png"]) {
+  aspect-ratio: auto;
+  background: #ffffff;
+}
+
+.project-detail[data-project-detail="robotics-animator"] .project-media--split .project-media__visual > img[data-media-src$="/architecture.png"] {
+  height: auto;
+}
+
+.project-detail[data-project-detail="robotics-animator"] .project-media--grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: auto;
+}
+
+.project-detail[data-project-detail="robotics-animator"] .project-media--grid .project-media__item {
+  grid-column: auto;
+  grid-row: auto;
+}
+
+.project-detail[data-project-detail="robotics-animator"] .project-media--grid .project-media__visual {
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.project-detail[data-project-detail="robotics-animator"] .project-media--grid .project-media__visual > img {
+  object-fit: contain;
+}
+
+.project-detail[data-project-detail="robotics-animator"] .project-media--grid .project-media__visual > img[data-media-src$="/moodboard.png"],
+.project-detail[data-project-detail="robotics-animator"] .project-media--grid .project-media__visual > img[data-media-src$="/design-system.png"] {
+  object-fit: cover;
+}
+
 @media (max-width: 900px) {
   .project-article-section--split {
     grid-template-columns: minmax(0, 1fr);
@@ -421,6 +508,10 @@
 }
 
 @media (max-width: 600px) {
+  .project-detail[data-project-detail="robotics-animator"] .project-media--grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .project-media--grid {
     grid-template-columns: repeat(6, minmax(0, 1fr));
     grid-auto-rows: calc((100cqw - 60px) / 6);

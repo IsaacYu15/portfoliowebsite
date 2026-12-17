@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { Project } from "../types";
 import ProjectPointer from "./ProjectPointer";
 import { projectHref } from "../navigation/ProjectNavigation";
+import { imageProps } from "../media";
 
 interface ProjectCardProps {
   project: Project;
@@ -107,7 +108,7 @@ const ProjectCard = ({ project }: ProjectCardProps) => {
     >
       <div className="project-card__frame">
         <img
-          src={project.source[0]}
+          {...imageProps(project.source[0])}
           alt={`${project.title} preview`}
           loading="lazy"
           decoding="async"

@@ -3,6 +3,7 @@ import ProjectArticle from "../components/ProjectArticle";
 import { AiOutlineGithub, AiOutlinePlayCircle, AiOutlineFileText, AiOutlineLink } from "react-icons/ai";
 import type { ProjectResource } from "../types";
 import projects from "../sections/project/data";
+import { imageProps } from "../media";
 import "./ProjectPage.css";
 const resourceIcons = {
   github: AiOutlineGithub,
@@ -78,8 +79,10 @@ const ProjectPage = ({ slug }: { slug: string }) => {
         <div className="project-detail__cover">
           <img
             className="project-detail__cover-image"
-            src={project.source[0]}
+            {...imageProps(project.source[0])}
             alt={`${project.title} cover`}
+            fetchPriority="high"
+            decoding="async"
             onLoad={(event) => { event.currentTarget.dataset.loaded = "true"; }}
             onError={(event) => { event.currentTarget.dataset.loaded = "true"; }}
           />
